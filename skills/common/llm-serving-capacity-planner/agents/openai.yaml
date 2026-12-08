@@ -1,0 +1,4 @@
+interface:
+  display_name: "LLM 服务显存与并发容量规划"
+  short_description: "解析 vLLM / SGLang 启动日志，拆解显存占用、KV 预算与并发上限（含 ROCm UMA）"
+  default_prompt: "使用 $llm-serving-capacity-planner 解析这份启动日志，拆解权重/KV/Graph 显存占用并估算不同请求长度的最大并发数。"

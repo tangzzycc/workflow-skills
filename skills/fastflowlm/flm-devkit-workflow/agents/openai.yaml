@@ -1,0 +1,4 @@
+interface:
+  display_name: "FastFlowLM Dev-Kit 构建与交付"
+  short_description: "FastFlowLM / flm-dev-kit 通用构建、静默契约预检、RTP 锁对齐与上游 PR 交付"
+  default_prompt: "使用 $flm-devkit-workflow 检查当前 FastFlowLM 改动，运行预检脚本并梳理构建、RTP 锁与上游 PR 交付步骤。"

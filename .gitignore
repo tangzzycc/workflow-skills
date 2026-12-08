@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# workflow-skills local overrides and runtime artifacts
+profiles/*.local.toml
+.workflow-skills-manifest.json

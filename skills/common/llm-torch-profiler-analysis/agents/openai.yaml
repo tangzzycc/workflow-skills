@@ -1,0 +1,4 @@
+interface:
+  display_name: "LLM Torch Profiler Trace 分析"
+  short_description: "分析 vLLM / SGLang 等 Torch Profiler Chrome trace，输出 kernel 归因、Overlap 与 Fusion 候选"
+  default_prompt: "使用 $llm-torch-profiler-analysis 分析这份 Torch Profiler trace，输出 kernel 归因表、overlap 机会表与 fusion 候选表。"

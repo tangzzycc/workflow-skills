@@ -1,0 +1,4 @@
+interface:
+  display_name: "性能优化复盘教程"
+  short_description: "将本轮 vLLM / ROCm / FastFlowLM 性能优化整理为图文并茂的中文原理复盘教程与 SVG 性能图"
+  default_prompt: "使用 $perf-optimize-report 基于本次会话的代码 diff 与实测数据，生成包含 Motivation、实现、收益对比图与底层原理补课的中文性能优化复盘教程。"

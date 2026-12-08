@@ -1,0 +1,4 @@
+interface:
+  display_name: "XDNA 2 / FLM 排障与性能剖析"
+  short_description: "XDNA 2 NPU 与 FastFlowLM 推理挂死、乱码、DPM 限频与 CPU-NPU 异构性能排障"
+  default_prompt: "使用 $flm-npu-debugging-and-profiling 按症状二分定位当前 NPU 推理故障或性能瓶颈。"

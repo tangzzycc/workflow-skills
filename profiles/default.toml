@@ -1,0 +1,18 @@
+# 默认全局挂载配置
+# 同步目标：~/.agents/skills/（GitHub Copilot CLI 与 OpenAI Codex CLI 共同原生扫描）
+# 本仓库保持完全自包含，所有需要使用的技能均以中文重写并维护在 skills/ 下。
+# 本机个性化覆盖可新建同目录 profiles/default.local.toml（已被 .gitignore 忽略）
+
+[meta]
+description = "全局默认技能集：本仓库全部自包含中文技能（跨项目通用 + 笔记/绘图 + vLLM + ROCm RDNA + FastFlowLM）"
+
+[local]
+# 按分层自动纳入 skills/<layer>/<skill-name>/SKILL.md（空分层自动跳过）
+layers = ["common", "writing", "vllm", "rocm-rdna", "fastflowlm"]
+
+# 仅适合挂在单一项目内的技能从全局排除（避免噪音与上下文占用）
+exclude = ["mkdocs-admonitions"]
+
+# 如需按路径显式追加个别本地技能，使用 "<layer>/<skill-name>" 形式
+include = []
+

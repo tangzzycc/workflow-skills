@@ -1,0 +1,836 @@
+{
+  "version": "2026-12-08",
+  "sources": [
+    {"name": "Hugging Face Qwen4 release guide", "repo": "https://github.com/huggingface/blog", "audited_commit": "fd5da82198e2367fbc1e8173683aeb6e2478ac7b"},
+    {"name": "Janus Technical Report", "repo": "https://arxiv.org/abs/2410.13848v1", "revision": "2410.13848v1"},
+    {"name": "Janus-Pro Technical Report", "repo": "https://arxiv.org/abs/2501.17811v1", "revision": "2501.17811v1"},
+    {"name": "JanusFlow Technical Report", "repo": "https://arxiv.org/abs/2411.07975v1", "revision": "2411.07975v1"},
+    {"name": "DeepSeek-VL2 Technical Report", "repo": "https://arxiv.org/abs/2412.10302v1", "revision": "2412.10302v1"},
+    {"name": "Qwen2.5-VL Technical Report", "repo": "https://arxiv.org/abs/2502.13923v1", "revision": "2502.13923v1"},
+    {"name": "Qwen2.5-Omni Technical Report", "repo": "https://arxiv.org/abs/2503.20215v1", "revision": "2503.20215v1"},
+    {"name": "Nemotron 3 Nano Omni Technical Report", "repo": "https://arxiv.org/abs/2604.24954v1", "revision": "2604.24954v1"},
+    {"name": "deepseek-ai/DeepSeek-V2", "repo": "https://github.com/deepseek-ai/DeepSeek-V2", "audited_commit": "ec98ee3cbffc32104cd55dba8af884b3d772602a"},
+    {"name": "Gemma visual guides by Maarten Grootendorst", "repo": "https://github.com/google-gemma/docs", "audited_commit": "2b27d3d74ca5db8e2bb57a3dac3e395573c9d23e"},
+    {"name": "Qwen3-ASR Technical Report", "repo": "https://arxiv.org/abs/2601.21337v1", "revision": "2601.21337v1"},
+    {"name": "Phi-4-Reasoning-Vision Technical Report", "repo": "https://arxiv.org/abs/2603.03975v1", "revision": "2603.03975v1"},
+    {"name": "Phi-4-Mini and Phi-4-Multimodal Technical Report", "repo": "https://arxiv.org/abs/2503.01743v1", "revision": "2503.01743v1"},
+    {"name": "Qwen-Image Technical Report", "repo": "https://arxiv.org/abs/2508.02324v1", "revision": "2508.02324v1"},
+    {"name": "Qwen-Image-Layered Technical Report", "repo": "https://arxiv.org/abs/2512.15603v1", "revision": "2512.15603v1"},
+    {"name": "Qwen-Image-2.0 Technical Report", "repo": "https://arxiv.org/abs/2605.10730v1", "revision": "2605.10730v1"},
+    {"name": "Liquid AI LFM3-Audio", "repo": "https://huggingface.co/LiquidAI/LFM3-Audio-2B", "audited_commit": "58b8831d765fdb2e68e67595b0ff638616c7f8ce"},
+    {"name": "Liquid AI LFM3-Omni", "repo": "https://huggingface.co/LiquidAI/LFM3-Omni-2B", "audited_commit": "8a1db8d1217a2d50931d2b2e65038c9b362e2a83"},
+    {"name": "DeepSeek-OCR Technical Report", "repo": "https://arxiv.org/abs/2510.18234v1", "revision": "2510.18234v1"},
+    {"name": "DeepSeek-OCR 2 Technical Report", "repo": "https://arxiv.org/abs/2601.20552v1", "revision": "2601.20552v1"},
+    {"name": "GLM-OCR Technical Report", "repo": "https://arxiv.org/abs/2603.10910v1", "revision": "2603.10910v1"},
+    {"name": "Qwen3-Omni", "repo": "https://github.com/QwenLM/Qwen3-Omni", "audited_commit": "e4235853125589c789f06a2dd83e9f4126df5e9d"},
+    {"name": "IBM Granite", "repo": "https://huggingface.co/ibm-granite/granite-4.0-h-tiny", "audited_commit": "791e0d3d28c86e106c9b6e0b4cecdee0375b6124"},
+    {"name": "OpenBMB", "repo": "https://github.com/OpenBMB/MiniCPM-o", "branch": "main", "audited_commit": "c338612890a93889f08be0155c62706c6e4d00ef"},
+    {"name": "Liquid AI LFM2 Technical Report", "repo": "https://arxiv.org/abs/2511.23404v1", "revision": "2511.23404v1"},
+    {"name": "Liquid AI LFM2-VL", "repo": "https://huggingface.co/LiquidAI/LFM2-VL-1.6B", "audited_commit": "2c2e7f9b0f48a478d7d497ef1864519dfd3994cd"},
+    {"name": "Qwen official", "repo": "https://huggingface.co/Qwen/Qwen3.8-Flash-Next", "audited_commit": "de4b8e4d43b917e7706784d8bb445c9af86a3540"},
+    {"name": "XiaomiMiMo official", "repo": "https://huggingface.co/XiaomiMiMo", "audited_commit": "73875d00b30a89ef8cc353a0b60b0e9f9561952d"},
+    {
+      "name": "InfraTech",
+      "repo": "https://github.com/CalvinXKY/InfraTech",
+      "branch": "main",
+      "audited_commit": "48e358a4b5119c24cf472adc64d0b4f86f894e99"
+    },
+    {
+      "name": "self-llm",
+      "repo": "https://github.com/datawhalechina/self-llm",
+      "branch": "master",
+      "audited_commit": "e0fe14a35123f5cab6d32cb9e716b571bf0994cf"
+    },
+    {
+      "name": "Z-Image",
+      "repo": "https://github.com/Tongyi-MAI/Z-Image",
+      "branch": "main",
+      "audited_commit": "26f23eda626f"
+    },
+    {
+      "name": "Wan2.1",
+      "repo": "https://github.com/Wan-Video/Wan2.1",
+      "branch": "main",
+      "audited_commit": "9737cba9c1c3"
+    },
+    {
+      "name": "Wan2.2",
+      "repo": "https://github.com/Wan-Video/Wan2.2",
+      "branch": "main",
+      "audited_commit": "42bf4cfaa384"
+    },
+    {
+      "name": "HunyuanVideo",
+      "repo": "https://github.com/Tencent-Hunyuan/HunyuanVideo",
+      "branch": "main",
+      "audited_commit": "e260ed40c88d"
+    },
+    {
+      "name": "Hunyuan3D-2",
+      "repo": "https://github.com/Tencent-Hunyuan/Hunyuan3D-2",
+      "branch": "main",
+      "audited_commit": "f8db63096c82"
+    },
+    {
+      "name": "Flux.1-Architecture-Diagram",
+      "repo": "https://github.com/brayevalerien/Flux.1-Architecture-Diagram",
+      "branch": "main",
+      "audited_commit": "5d6718e283d6"
+    }
+  ],
+  "diagrams": [
+    {
+      "id": "qwen4-35b-a3b-architecture",
+      "title": "Qwen4-35B-A3B multimodal decoder, sparse attention and MoE",
+      "aliases": ["Qwen4-35B-A3B", "Qwen4-35B-A3B-FP8", "Qwen4-35B-A3B-NVFP4", "Qwen/Qwen4-35B-A3B", "Qwen/Qwen4-35B-A3B-FP8", "RadixArk/Qwen4-35B-A3B-NVFP4"],
+      "source": "Hugging Face Qwen4 release guide",
+      "path": "qwen4.md / qwen4-arch.png",
+      "url": "https://huggingface.co/buckets/huggingface-projects/qwen-release-assets/resolve/qwen4-arch.png",
+      "exact_match": true
+    },
+    {
+      "id": "janus-architecture",
+      "title": "Janus semantic and image-token encoders",
+      "aliases": ["Janus", "Janus-1.3B", "deepseek-ai/Janus-1.3B"],
+      "source": "Janus Technical Report",
+      "path": "2410.13848v1, Figure 2",
+      "url": "https://arxiv.org/html/2410.13848v1/Janus.png",
+      "exact_match": true
+    },
+    {
+      "id": "janus-pro-architecture",
+      "title": "Janus-Pro understanding and generation paths",
+      "aliases": ["Janus-Pro", "Janus-Pro-1B", "Janus-Pro-7B", "deepseek-ai/Janus-Pro-1B", "deepseek-ai/Janus-Pro-7B"],
+      "source": "Janus-Pro Technical Report",
+      "path": "2501.17811v1, Figure 3",
+      "url": "https://arxiv.org/html/2501.17811v1/Janus.png",
+      "exact_match": true
+    },
+    {
+      "id": "janusflow-architecture",
+      "title": "JanusFlow autoregressive understanding and rectified-flow generation",
+      "aliases": ["JanusFlow", "JanusFlow-1.3B", "deepseek-ai/JanusFlow-1.3B"],
+      "source": "JanusFlow Technical Report",
+      "path": "2411.07975v1, Figure 2",
+      "url": "https://arxiv.org/html/2411.07975v1/architecture_v2.png",
+      "exact_match": true
+    },
+    {
+      "id": "deepseek-vl2-architecture",
+      "title": "DeepSeek-VL2 dynamic image tiling and MoE language decoder",
+      "aliases": ["DeepSeek-VL2", "deepseek-vl2", "deepseek-vl2-small", "deepseek-vl2-tiny", "deepseek-ai/deepseek-vl2", "deepseek-ai/deepseek-vl2-small", "deepseek-ai/deepseek-vl2-tiny"],
+      "source": "DeepSeek-VL2 Technical Report",
+      "path": "2412.10302v1, Figure 2",
+      "url": "https://arxiv.org/html/2412.10302v1/main_framework_v2.png",
+      "exact_match": true
+    },
+    {
+      "id": "qwen2.5-vl-architecture",
+      "title": "Qwen2.5-VL vision encoder and language decoder",
+      "aliases": ["Qwen2.5-VL", "Qwen2.5-VL-3B-Instruct", "Qwen2.5-VL-7B-Instruct", "Qwen2.5-VL-72B-Instruct", "Qwen/Qwen2.5-VL-3B-Instruct", "Qwen/Qwen2.5-VL-7B-Instruct", "Qwen/Qwen2.5-VL-72B-Instruct"],
+      "source": "Qwen2.5-VL Technical Report",
+      "path": "2502.13923v1, Figure 1",
+      "url": "https://arxiv.org/html/2502.13923v1/figures/qwen2.5vl_arc.jpeg",
+      "exact_match": true
+    },
+    {
+      "id": "qwen2.5-omni-architecture",
+      "title": "Qwen2.5-Omni Thinker, Talker and streaming speech decoder",
+      "aliases": ["Qwen2.5-Omni", "Qwen2.5-Omni-7B", "Qwen2.5-Omni-3B", "Qwen/Qwen2.5-Omni-7B", "Qwen/Qwen2.5-Omni-3B"],
+      "source": "Qwen2.5-Omni Technical Report",
+      "path": "2503.20215v1, Figure 2",
+      "url": "https://arxiv.org/html/2503.20215v1/figures/overview.png",
+      "exact_match": true
+    },
+    {
+      "id": "nemotron-3-nano-omni-architecture",
+      "title": "Nemotron 3 Nano Omni audio and video paths into the hybrid MoE decoder",
+      "aliases": ["Nemotron 3 Nano Omni", "Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16", "Nemotron-3-Nano-Omni-30B-A3B-Reasoning-FP8", "Nemotron-3-Nano-Omni-30B-A3B-Reasoning-NVFP4", "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-BF16", "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-FP8", "nvidia/Nemotron-3-Nano-Omni-30B-A3B-Reasoning-NVFP4"],
+      "source": "Nemotron 3 Nano Omni Technical Report",
+      "path": "2604.24954v1, Figure 1",
+      "url": "https://arxiv.org/html/2604.24954v1/Nemotron_arch_v3_reduced.png",
+      "exact_match": true
+    },
+    {
+      "id": "deepseek-v2-architecture",
+      "title": "DeepSeek-V2 MLA and DeepSeekMoE decoder",
+      "aliases": ["DeepSeek-V2", "DeepSeek-V2-Chat", "deepseek-ai/DeepSeek-V2", "deepseek-ai/DeepSeek-V2-Chat"],
+      "source": "deepseek-ai/DeepSeek-V2",
+      "path": "figures/architecture.png",
+      "url": "https://raw.githubusercontent.com/deepseek-ai/DeepSeek-V2/ec98ee3cbffc32104cd55dba8af884b3d772602a/figures/architecture.png",
+      "exact_match": true
+    },
+    {
+      "id": "gemma-4-moe",
+      "title": "Gemma 4 26B-A4B shared and routed experts",
+      "aliases": [
+        "gemma-4-26B-A4B",
+        "gemma-4-26B-A4B-it",
+        "google/gemma-4-26B-A4B-it",
+        "google/gemma-4-26B-A4B"
+      ],
+      "exact_match": true,
+      "rank": 1,
+      "source": "Gemma visual guides by Maarten Grootendorst",
+      "path": "docs/tutorials/visual-guides/gemma-4.md#L261",
+      "url": "https://substack-post-media.s3.amazonaws.com/public/images/af9da40e-432c-481c-8d1d-3699896517f1_3660x3870.png"
+    },
+    {
+      "id": "gemma-4-ple",
+      "title": "Gemma 4 E2B and E4B per-layer embeddings",
+      "aliases": [
+        "gemma-4-E2B",
+        "gemma-4-E2B-it",
+        "google/gemma-4-E2B-it",
+        "google/gemma-4-E2B",
+        "gemma-4-E4B",
+        "gemma-4-E4B-it",
+        "google/gemma-4-E4B-it",
+        "google/gemma-4-E4B"
+      ],
+      "exact_match": true,
+      "rank": 1,
+      "source": "Gemma visual guides by Maarten Grootendorst",
+      "path": "docs/tutorials/visual-guides/gemma-4.md#L302",
+      "url": "https://substack-post-media.s3.amazonaws.com/public/images/2e78b43b-e615-4ba0-a3de-7361138b28e2_5560x8280.png"
+    },
+    {
+      "id": "gemma-4-pattern",
+      "title": "Gemma 4 local and global layers across four released sizes",
+      "aliases": [
+        "gemma-4-E2B",
+        "gemma-4-E2B-it",
+        "google/gemma-4-E2B-it",
+        "google/gemma-4-E2B",
+        "gemma-4-E4B",
+        "gemma-4-E4B-it",
+        "google/gemma-4-E4B-it",
+        "google/gemma-4-E4B",
+        "gemma-4-26B-A4B",
+        "gemma-4-26B-A4B-it",
+        "google/gemma-4-26B-A4B-it",
+        "google/gemma-4-26B-A4B",
+        "gemma-4-31B",
+        "gemma-4-31B-it",
+        "google/gemma-4-31B-it",
+        "google/gemma-4-31B",
+        "Gemma 4",
+        "Gemma4"
+      ],
+      "exact_match": true,
+      "rank": 2,
+      "source": "Gemma visual guides by Maarten Grootendorst",
+      "path": "docs/tutorials/visual-guides/gemma-4.md#L83",
+      "url": "https://substack-post-media.s3.amazonaws.com/public/images/3253caa8-0499-42c7-beaf-ff1e828d890e_3012x3510.png"
+    },
+    {
+      "id": "gemma-4-vision",
+      "title": "Gemma 4 12B and 31B vision input paths",
+      "aliases": [
+        "gemma-4-12B",
+        "gemma-4-12B-it",
+        "google/gemma-4-12B-it",
+        "google/gemma-4-12B",
+        "gemma-4-31B",
+        "gemma-4-31B-it",
+        "google/gemma-4-31B-it",
+        "google/gemma-4-31B"
+      ],
+      "exact_match": true,
+      "rank": 3,
+      "source": "Gemma visual guides by Maarten Grootendorst",
+      "path": "docs/tutorials/visual-guides/gemma-4-12b.md#L126",
+      "url": "https://substack-post-media.s3.amazonaws.com/public/images/c1acf330-a0f3-4e60-9ec1-892a918900c5_4656x4864.png"
+    },
+    {
+      "id": "gemma-4-audio",
+      "title": "Gemma 4 12B and E4B audio input paths",
+      "aliases": [
+        "gemma-4-12B",
+        "gemma-4-12B-it",
+        "google/gemma-4-12B-it",
+        "google/gemma-4-12B",
+        "gemma-4-E4B",
+        "gemma-4-E4B-it",
+        "google/gemma-4-E4B-it",
+        "google/gemma-4-E4B"
+      ],
+      "exact_match": true,
+      "rank": 4,
+      "source": "Gemma visual guides by Maarten Grootendorst",
+      "path": "docs/tutorials/visual-guides/gemma-4-12b.md#L147",
+      "url": "https://substack-post-media.s3.amazonaws.com/public/images/fba73d61-baca-4a32-9f48-6116b4bdbfa3_4656x4864.png"
+    },
+    {
+      "id": "qwen3-asr-aut",
+      "title": "Qwen3-ASR audio encoder and language model",
+      "aliases": ["Qwen3-ASR", "Qwen3-ASR-0.6B", "Qwen3-ASR-1.7B", "Qwen/Qwen3-ASR-0.6B", "Qwen/Qwen3-ASR-1.7B"],
+      "exact_match": true,
+      "source": "Qwen3-ASR Technical Report",
+      "path": "2601.21337v1, Figure 2",
+      "url": "https://arxiv.org/html/2601.21337v1/overview.svg"
+    },
+    {
+      "id": "qwen3-forced-aligner",
+      "title": "Qwen3-ForcedAligner timestamp prediction",
+      "aliases": ["Qwen3-ForcedAligner", "Qwen3-ForcedAligner-0.6B", "Qwen/Qwen3-ForcedAligner-0.6B"],
+      "exact_match": true,
+      "source": "Qwen3-ASR Technical Report",
+      "path": "2601.21337v1, Figure 3",
+      "url": "https://arxiv.org/html/2601.21337v1/figures/qwen3asr_fa.png"
+    },
+    {
+      "id": "phi4-reasoning-vision-architecture",
+      "title": "Phi-4-Reasoning-Vision-15B image and text fusion",
+      "aliases": ["Phi-4-Reasoning-Vision", "Phi-4-Reasoning-Vision-15B", "microsoft/Phi-4-reasoning-vision-15B"],
+      "exact_match": true,
+      "source": "Phi-4-Reasoning-Vision Technical Report",
+      "path": "2603.03975v1, Figure 3",
+      "url": "https://arxiv.org/html/2603.03975v1/blog/arch.png"
+    },
+    {
+      "id": "phi4-multimodal-architecture",
+      "title": "Phi-4-Multimodal vision and audio paths into Phi-4-Mini",
+      "aliases": ["Phi-4-Multimodal", "Phi-4-multimodal-instruct", "microsoft/Phi-4-multimodal-instruct"],
+      "exact_match": true,
+      "source": "Phi-4-Mini and Phi-4-Multimodal Technical Report",
+      "path": "2503.01743v1, Figure 1",
+      "url": "https://arxiv.org/html/2503.01743v1/phi-o.svg"
+    },
+    {
+      "id": "qwen-image-architecture",
+      "title": "Qwen-Image double-stream MMDiT",
+      "aliases": ["Qwen-Image", "Qwen/Qwen-Image"],
+      "exact_match": true,
+      "source": "Qwen-Image Technical Report",
+      "path": "2508.02324v1, Figure 6",
+      "url": "https://arxiv.org/html/2508.02324v1/figure_qwen-image-arch2.png"
+    },
+    {
+      "id": "qwen-image-layered-architecture",
+      "title": "Qwen-Image-Layered VLD-MMDiT and Layer3D RoPE",
+      "aliases": ["Qwen-Image-Layered", "Qwen/Qwen-Image-Layered"],
+      "exact_match": true,
+      "source": "Qwen-Image-Layered Technical Report",
+      "path": "2512.15603v1, Figure 4",
+      "url": "https://arxiv.org/html/2512.15603v1/figure2.png"
+    },
+    {
+      "id": "qwen-image-20-architecture",
+      "title": "Qwen-Image-2.0 multimodal conditioning and generation",
+      "aliases": ["Qwen-Image-2.0"],
+      "exact_match": true,
+      "source": "Qwen-Image-2.0 Technical Report",
+      "path": "2605.10730v1, Figure 8",
+      "url": "https://arxiv.org/html/2605.10730v1/framework.png"
+    },
+    {
+      "id": "lfm3-audio-2b-architecture",
+      "title": "LFM3-Audio-2B speech and text architecture",
+      "aliases": ["LFM3-Audio-2B", "LiquidAI/LFM3-Audio-2B"],
+      "exact_match": true,
+      "source": "Liquid AI LFM3-Audio",
+      "path": "assets/lfm3-audio-architecture.webp",
+      "url": "https://huggingface.co/LiquidAI/LFM3-Audio-2B/resolve/58b8831d765fdb2e68e67595b0ff638616c7f8ce/assets/lfm3-audio-architecture.webp"
+    },
+    {
+      "id": "lfm3-omni-2b-architecture",
+      "title": "LFM3-Omni-2B audio, vision and text architecture",
+      "aliases": ["LFM3-Omni-2B", "LiquidAI/LFM3-Omni-2B"],
+      "exact_match": true,
+      "source": "Liquid AI LFM3-Omni",
+      "path": "assets/lfm3-omni-architecture-light.png",
+      "url": "https://huggingface.co/LiquidAI/LFM3-Omni-2B/resolve/8a1db8d1217a2d50931d2b2e65038c9b362e2a83/assets/lfm3-omni-architecture-light.png"
+    },
+    {
+      "id": "deepseek-ocr-architecture",
+      "title": "DeepSeek-OCR encoder and MoE decoder",
+      "aliases": ["DeepSeek-OCR", "deepseek-ai/DeepSeek-OCR"],
+      "exact_match": true,
+      "source": "DeepSeek-OCR Technical Report",
+      "path": "2510.18234v1, Figure 3",
+      "url": "https://arxiv.org/html/2510.18234v1/1.png"
+    },
+    {
+      "id": "deepseek-ocr-2-architecture",
+      "title": "DeepSeek-OCR 2 with DeepEncoder V2",
+      "aliases": ["DeepSeek-OCR-2", "DeepSeek-OCR2", "deepseek-ai/DeepSeek-OCR-2"],
+      "exact_match": true,
+      "source": "DeepSeek-OCR 2 Technical Report",
+      "path": "2601.20552v1, Figure 3",
+      "url": "https://arxiv.org/html/2601.20552v1/2.png"
+    },
+    {
+      "id": "glm-ocr-architecture",
+      "title": "GLM-OCR document parsing and key information extraction",
+      "aliases": ["GLM-OCR", "zai-org/GLM-OCR"],
+      "exact_match": true,
+      "source": "GLM-OCR Technical Report",
+      "path": "2603.10910v1, Figure 2",
+      "url": "https://arxiv.org/html/2603.10910v1/model.png"
+    },
+    {
+      "id": "qwen3-omni-thinker-talker",
+      "title": "Qwen3-Omni Thinker and Talker architecture",
+      "aliases": ["Qwen3-Omni", "Qwen3-Omni-30B-A3B-Instruct", "Qwen/Qwen3-Omni-30B-A3B-Instruct"],
+      "exact_match": true,
+      "source": "Qwen3-Omni",
+      "path": "Qwen3-Omni/overview.png",
+      "url": "https://qianwen-res.oss-cn-beijing.aliyuncs.com/Qwen3-Omni/overview.png"
+    },
+    {
+      "id": "granite-40-h-tiny-architecture",
+      "title": "Granite 4.0 H Tiny architecture",
+      "aliases": ["Granite-4.0-H-Tiny", "ibm-granite/granite-4.0-h-tiny"],
+      "exact_match": true,
+      "source": "IBM Granite",
+      "path": "Granite 4.0 hybrid Mamba-transformer architecture",
+      "url": "https://assets.ibm.com/is/image/ibm/granite-4-hybrid-architecture?ts=1763589874328&dpr=off"
+    },
+    {
+      "id": "minicpm-v-45-architecture",
+      "title": "MiniCPM-V 4.5 architecture",
+      "aliases": ["MiniCPM-V-4_5", "MiniCPM-V 4.5", "openbmb/MiniCPM-V-4_5", "openbmb/MiniCPM-V-4.5"],
+      "exact_match": true,
+      "source": "OpenBMB",
+      "path": "assets/minicpm-v-4dot5-framework.png",
+      "url": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/c338612890a93889f08be0155c62706c6e4d00ef/assets/minicpm-v-4dot5-framework.png"
+    },
+    {
+      "id": "minicpm-o-45-architecture",
+      "title": "MiniCPM-o 4.5 architecture",
+      "aliases": ["MiniCPM-o-4_5", "MiniCPM-o 4.5", "openbmb/MiniCPM-o-4_5", "openbmb/MiniCPM-o-4.5"],
+      "exact_match": true,
+      "source": "OpenBMB",
+      "path": "assets/minicpm-o-45-framework.png",
+      "url": "https://raw.githubusercontent.com/OpenBMB/MiniCPM-o/c338612890a93889f08be0155c62706c6e4d00ef/assets/minicpm-o-45-framework.png"
+    },
+    {
+      "id": "lfm2-architecture",
+      "title": "LFM2 text model architecture",
+      "aliases": ["LFM2", "LFM2-350M", "LFM2-700M", "LFM2-1.2B", "LFM2-2.6B", "LFM2-8B-A1B", "LiquidAI/LFM2-350M", "LiquidAI/LFM2-700M", "LiquidAI/LFM2-1.2B", "LiquidAI/LFM2-2.6B", "LiquidAI/LFM2-8B-A1B"],
+      "exact_match": true,
+      "source": "Liquid AI LFM2 Technical Report",
+      "path": "2511.23404v1/LFM2_arch.svg",
+      "url": "https://arxiv.org/html/2511.23404v1/LFM2_arch.svg"
+    },
+    {
+      "id": "lfm2-vl-architecture",
+      "title": "LFM2-VL architecture",
+      "aliases": ["LFM2-VL", "LFM2-VL-450M", "LFM2-VL-1.6B", "LiquidAI/LFM2-VL-450M", "LiquidAI/LFM2-VL-1.6B"],
+      "exact_match": true,
+      "source": "Liquid AI LFM2-VL",
+      "path": "LFM2-VL release, Figure 2",
+      "url": "https://aypchzzf9pftwuto.public.blob.vercel-storage.com/689bafd84898860cd0c654db_Architecture-5--5XJunWUmJkQ7I3W6VscLQysXoMOq51.png"
+    },
+    {"id": "qwen38-flash-next-architecture", "title": "Qwen3.8 Flash Next architecture", "aliases": ["qwen3.8-flash-next", "qwen/qwen3.8-flash-next", "qwen3.8-flash-next-fp8", "qwen4-exp", "qwen4_exp"], "source": "Qwen official", "path": "Qwen3.8-Flash-Next/architecture.png", "url": "https://qianwen-res.oss-accelerate.aliyuncs.com/Qwen3.8-Flash-Next/architecture.png"},
+    {"id": "mimo-v26-architecture", "title": "MiMo V2.6 architecture", "aliases": ["mimo-v2.6", "mimo-v2.6-pro", "mimo-v2.6-flash", "xiaomimimo/mimo-v2.6-pro-rl", "xiaomimimo/mimo-v2.6-flash-rl"], "source": "XiaomiMiMo official", "path": "MiMo-V2.6-Pro-RL/assets/architecture.png", "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL/resolve/73875d00b30a89ef8cc353a0b60b0e9f9561952d/assets/architecture.png"},
+    {"id": "mimo-v25-pro-architecture", "title": "MiMo V2.5 Pro architecture", "aliases": ["mimo-v2.5-pro", "xiaomimimo/mimo-v2.5-pro"], "source": "XiaomiMiMo official", "path": "MiMo-V2.5-Pro/assets/architecture.png", "url": "https://huggingface.co/XiaomiMiMo/MiMo-V2.5-Pro/resolve/21d1ecfecd7bd70f31be25ca49d7edd21f003659/assets/architecture.png"},
+    {"id": "glm52-architecture-changes", "title": "GLM-5.2 architecture changes", "aliases": ["glm-5.2", "glm5.2", "zai-org/glm-5.2"], "source": "self-llm", "path": "models/GLM-5.2/images/01-04.png", "url": "https://raw.githubusercontent.com/datawhalechina/self-llm/e0fe14a35123f5cab6d32cb9e716b571bf0994cf/models/GLM-5.2/images/01-04.png"},
+    {
+      "id": "deepseek-v3-architecture",
+      "title": "DeepSeek V3 architecture",
+      "aliases": ["deepseek-v3", "deepseek v3", "deepseek-r1", "deepseek r1", "deepseek-v3/r1", "deepseek-ai/deepseek-v3", "deepseek-ai/deepseek-r1"],
+      "source": "InfraTech",
+      "path": "models/deepseek_v3/deepseek_v3_architecture.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/deepseek_v3/deepseek_v3_architecture.jpg",
+      "rank": 1
+    },
+    {
+      "id": "deepseek-v3-mla-mha",
+      "title": "DeepSeek V3 MLA MHA computation flow",
+      "aliases": ["deepseek-v3", "deepseek v3", "deepseek mla", "deepseek mla mha", "deepseek-r1"],
+      "source": "InfraTech",
+      "path": "models/deepseek_v3/MLA_MHA.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/deepseek_v3/MLA_MHA.jpg",
+      "rank": 2
+    },
+    {
+      "id": "deepseek-v3-mla-mqa",
+      "title": "DeepSeek V3 MLA MQA computation flow",
+      "aliases": ["deepseek-v3", "deepseek v3", "deepseek mla", "deepseek mla mqa", "deepseek-r1"],
+      "source": "InfraTech",
+      "path": "models/deepseek_v3/MLA_MQA.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/deepseek_v3/MLA_MQA.jpg",
+      "rank": 3
+    },
+    {
+      "id": "deepseek-v32-architecture",
+      "title": "DeepSeek V3.2 architecture",
+      "aliases": ["deepseek-v3.2", "deepseek v3.2", "deepseek-v32", "deepseek v32", "deepseek-v3.2-exp", "deepseek-v3.2-speciale"],
+      "source": "InfraTech",
+      "path": "models/deepseek_v3_2/deepseek_v3_2_architecture.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/deepseek_v3_2/deepseek_v3_2_architecture.jpg",
+      "rank": 1
+    },
+    {
+      "id": "deepseek-v32-dsa-mqa",
+      "title": "DeepSeek V3.2 DSA MQA computation flow",
+      "aliases": ["deepseek-v3.2", "deepseek v3.2", "deepseek dsa", "deepseek dsa mqa"],
+      "source": "InfraTech",
+      "path": "models/deepseek_v3_2/DSA_MQA.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/deepseek_v3_2/DSA_MQA.jpg",
+      "rank": 2
+    },
+    {
+      "id": "deepseek-v32-dsa-mha",
+      "title": "DeepSeek V3.2 DSA MHA computation flow",
+      "aliases": ["deepseek-v3.2", "deepseek v3.2", "deepseek dsa", "deepseek dsa mha"],
+      "source": "InfraTech",
+      "path": "models/deepseek_v3_2/DSA_MHA.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/deepseek_v3_2/DSA_MHA.jpg",
+      "rank": 3
+    },
+    {
+      "id": "deepseek-v4-architecture",
+      "title": "DeepSeek V4 architecture",
+      "aliases": ["deepseek-v4", "deepseek v4", "deepseek-v4-pro", "deepseek v4 pro", "deepseek-ai/deepseek-v4-pro"],
+      "source": "InfraTech",
+      "path": "models/deepseek_v4/deepseek_v4_architecture.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/deepseek_v4/deepseek_v4_architecture.jpg",
+      "rank": 1
+    },
+    {
+      "id": "glm5-architecture",
+      "title": "GLM-5 architecture",
+      "aliases": ["glm-5", "glm5", "glm 5", "glm-5.1", "glm5.1", "glm 5.1", "zai-org/glm-5", "zai-org/glm-5.1"],
+      "source": "InfraTech",
+      "path": "models/glm_5/glm_5_architecture.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/glm_5/glm_5_architecture.jpg",
+      "rank": 1
+    },
+    {
+      "id": "kimi-k2-architecture",
+      "title": "Kimi K2 architecture",
+      "aliases": ["kimi-k2", "kimi k2", "moonshotai/kimi-k2", "kimi-k2-instruct"],
+      "source": "InfraTech",
+      "path": "models/kimi_k_2/kimi_k_2_architecture.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/kimi_k_2/kimi_k_2_architecture.jpg",
+      "rank": 1
+    },
+    {
+      "id": "kimi-k25-architecture",
+      "title": "Kimi K2.5 architecture",
+      "aliases": ["kimi-k2.5", "kimi k2.5", "kimi-k25", "kimi k25", "moonshotai/kimi-k2.5", "nvidia/kimi-k2.5-nvfp4"],
+      "source": "InfraTech",
+      "path": "models/kimi_k_2_5/kimi_k_2_5_architecture.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/kimi_k_2_5/kimi_k_2_5_architecture.jpg",
+      "rank": 1
+    },
+    {
+      "id": "kimi-k3-architecture",
+      "title": "Kimi K3 architecture",
+      "aliases": ["kimi-k3", "kimi k3", "kimi_k3", "moonshotai/kimi-k3"],
+      "source": "InfraTech",
+      "path": "models/kimi_k_3/kimi_k_3_architecture.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/kimi_k_3/kimi_k_3_architecture.jpg",
+      "rank": 1
+    },
+    {
+      "id": "minimax-m2-architecture",
+      "title": "MiniMax M2 architecture",
+      "aliases": ["minimax-m2", "minimax m2", "minimaxai/minimax-m2"],
+      "source": "self-llm",
+      "path": "models/MiniMax-M2/images/01-01.png",
+      "url": "https://raw.githubusercontent.com/datawhalechina/self-llm/master/models/MiniMax-M2/images/01-01.png",
+      "rank": 1
+    },
+    {
+      "id": "minimax-m2-mlp",
+      "title": "MiniMax M2 MLP module",
+      "aliases": ["minimax-m2", "minimax m2", "minimax-m2 mlp", "minimax m2 mlp"],
+      "source": "self-llm",
+      "path": "models/MiniMax-M2/images/01-02.png",
+      "url": "https://raw.githubusercontent.com/datawhalechina/self-llm/master/models/MiniMax-M2/images/01-02.png",
+      "rank": 2
+    },
+    {
+      "id": "minimax-m2-expert-routing",
+      "title": "MiniMax M2 expert routing",
+      "aliases": ["minimax-m2", "minimax m2", "minimax-m2 expert routing", "minimax m2 expert routing"],
+      "source": "self-llm",
+      "path": "models/MiniMax-M2/images/01-03.png",
+      "url": "https://raw.githubusercontent.com/datawhalechina/self-llm/master/models/MiniMax-M2/images/01-03.png",
+      "rank": 3
+    },
+    {
+      "id": "minimax-m25-architecture",
+      "title": "MiniMax M2.5 architecture",
+      "aliases": ["minimax-m2.5", "minimax m2.5", "minimax-m25", "minimaxai/minimax-m2.5"],
+      "source": "InfraTech",
+      "path": "models/minimax_m_2_5/minimax_m_2_5_architecture.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/minimax_m_2_5/minimax_m_2_5_architecture.jpg",
+      "rank": 1
+    },
+    {
+      "id": "qwen3-model-structure",
+      "title": "Qwen3 model structure",
+      "aliases": ["qwen3", "qwen 3", "qwen3-8b", "qwen3-30b-a3b", "qwen3-235b-a22b", "qwen/qwen3-30b-a3b", "qwen/qwen3-235b-a22b"],
+      "source": "self-llm",
+      "path": "models/Qwen3/images/01-01.png",
+      "url": "https://raw.githubusercontent.com/datawhalechina/self-llm/master/models/Qwen3/images/01-01.png",
+      "rank": 1
+    },
+    {
+      "id": "qwen3-moe-structure",
+      "title": "Qwen3 MoE structure",
+      "aliases": ["qwen3", "qwen 3", "qwen3 moe", "qwen 3 moe", "qwen3-30b-a3b", "qwen3-235b-a22b", "qwen/qwen3-30b-a3b", "qwen/qwen3-235b-a22b"],
+      "source": "self-llm",
+      "path": "models/Qwen3/images/01-02.png",
+      "url": "https://raw.githubusercontent.com/datawhalechina/self-llm/master/models/Qwen3/images/01-02.png",
+      "rank": 2
+    },
+    {
+      "id": "qwen3-shared-expert-comparison",
+      "title": "Qwen3 shared expert comparison",
+      "aliases": ["qwen3", "qwen 3", "qwen3 shared expert", "qwen 3 shared expert", "qwen3 moe", "qwen3-30b-a3b", "qwen3-235b-a22b"],
+      "source": "self-llm",
+      "path": "models/Qwen3/images/01-03.png",
+      "url": "https://raw.githubusercontent.com/datawhalechina/self-llm/master/models/Qwen3/images/01-03.png",
+      "rank": 3
+    },
+    {
+      "id": "qwen35-moe-architecture",
+      "title": "Qwen3.5 397B-A17B architecture",
+      "aliases": ["qwen3.5", "qwen3.5-397b-a17b", "qwen35", "qwen35-moe", "qwen/qwen3.5-397b-a17b", "nvidia/qwen3.5-397b-a17b-nvfp4"],
+      "source": "InfraTech",
+      "path": "models/qwen3_5/qwen_3_5_397b_a17b_architecture.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/qwen3_5/qwen_3_5_397b_a17b_architecture.jpg",
+      "rank": 1
+    },
+    {
+      "id": "qwen35-dense-architecture",
+      "title": "Qwen3.5 27B dense architecture",
+      "aliases": ["qwen3.5-27b", "qwen35-27b", "qwen/qwen3.5-27b", "qwen3.5 dense"],
+      "source": "InfraTech",
+      "path": "models/qwen3_5/qwen_3_5_27b_architecture.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/qwen3_5/qwen_3_5_27b_architecture.jpg",
+      "rank": 1
+    },
+    {
+      "id": "qwen3-vl-32b-architecture",
+      "title": "Qwen3-VL 32B architecture",
+      "aliases": ["qwen3-vl", "qwen3 vl", "qwen3-vl-32b", "qwen/qwen3-vl-32b", "qwen3-vl dense"],
+      "source": "InfraTech",
+      "path": "models/qwen3_vl/qwen_3_vl_32b_architecture.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/qwen3_vl/qwen_3_vl_32b_architecture.jpg",
+      "rank": 1
+    },
+    {
+      "id": "qwen3-vl-235b-architecture",
+      "title": "Qwen3-VL 235B-A22B architecture",
+      "aliases": ["qwen3-vl-235b", "qwen3-vl-235b-a22b", "qwen/qwen3-vl-235b-a22b", "qwen3-vl moe"],
+      "source": "InfraTech",
+      "path": "models/qwen3_vl/qwen_3_vl_235b_a22b_architecture.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/qwen3_vl/qwen_3_vl_235b_a22b_architecture.jpg",
+      "rank": 1
+    },
+    {
+      "id": "qwen3-vl-deepstack-feature-extraction",
+      "title": "Qwen3-VL DeepStack feature extraction flow",
+      "aliases": ["qwen3-vl deepstack", "qwen3 vl deepstack", "qwen3-vl feature extraction", "qwen3-vl-moe", "qwen/qwen3-vl-235b-a22b"],
+      "source": "self-llm",
+      "path": "models/Qwen3-VL/images/01-01.png",
+      "url": "https://raw.githubusercontent.com/datawhalechina/self-llm/master/models/Qwen3-VL/images/01-01.png",
+      "rank": 2
+    },
+    {
+      "id": "qwen3-vl-visual-feature-injection",
+      "title": "Qwen3-VL visual feature injection flow",
+      "aliases": ["qwen3-vl visual feature injection", "qwen3 vl visual injection", "qwen3-vl deepstack", "qwen3-vl-moe", "qwen/qwen3-vl-235b-a22b"],
+      "source": "self-llm",
+      "path": "models/Qwen3-VL/images/01-02.png",
+      "url": "https://raw.githubusercontent.com/datawhalechina/self-llm/master/models/Qwen3-VL/images/01-02.png",
+      "rank": 3
+    },
+    {
+      "id": "step35-flash-architecture",
+      "title": "Step 3.5 Flash architecture",
+      "aliases": ["step-3.5-flash", "step 3.5 flash", "step35", "stepfun-ai/step-3.5-flash"],
+      "source": "InfraTech",
+      "path": "models/step_3_5_flash/step_3_5_flash_architecture.jpg",
+      "url": "https://raw.githubusercontent.com/CalvinXKY/InfraTech/main/models/step_3_5_flash/step_3_5_flash_architecture.jpg",
+      "rank": 1
+    },
+    {
+      "id": "llama4-moe-shared-expert",
+      "title": "Llama 4 MoE shared expert diagram",
+      "aliases": ["llama-4", "llama4", "llama 4", "llama4 moe", "llama-4-scout", "llama-4-maverick", "meta-llama/llama-4-scout-17b-16e-instruct", "meta-llama/llama-4-maverick-17b-128e-instruct"],
+      "source": "self-llm",
+      "path": "models/Llama4/images/01-3.png",
+      "url": "https://raw.githubusercontent.com/datawhalechina/self-llm/master/models/Llama4/images/01-3.png",
+      "rank": 1
+    },
+    {
+      "id": "hunyuan-a13b-architecture",
+      "title": "Hunyuan-A13B architecture",
+      "aliases": ["hunyuan-a13b", "hunyuan a13b", "hunyuan-a13b-instruct", "tencent-hunyuan/hunyuan-a13b-instruct"],
+      "source": "self-llm",
+      "path": "models/Hunyuan-A13B-Instruct/images/01-01-Hunyuan-A13B-architecture.jpg",
+      "url": "https://raw.githubusercontent.com/datawhalechina/self-llm/master/models/Hunyuan-A13B-Instruct/images/01-01%E6%B7%B7%E5%85%83%E5%A4%A7%E6%A8%A1%E5%9E%8BA13B%E6%9E%B6%E6%9E%84%E5%9B%BE.jpg",
+      "rank": 1
+    },
+    {
+      "id": "hunyuan-a13b-shared-expert",
+      "title": "Hunyuan-A13B shared and routed expert diagram",
+      "aliases": ["hunyuan-a13b", "hunyuan a13b", "hunyuan moe", "hunyuan shared expert"],
+      "source": "self-llm",
+      "path": "models/Hunyuan-A13B-Instruct/images/01-02-shared-and-routed-experts.png",
+      "url": "https://raw.githubusercontent.com/datawhalechina/self-llm/master/models/Hunyuan-A13B-Instruct/images/01-02-%E5%85%B1%E4%BA%AB%E4%B8%93%E5%AE%B6%E5%92%8C%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6.png",
+      "rank": 2
+    },
+    {
+      "id": "kimi-vl-architecture",
+      "title": "Kimi-VL architecture",
+      "aliases": ["kimi-vl", "kimi vl", "kimi-vl-a3b", "kimi-vl-a3b-thinking", "moonshotai/kimi-vl"],
+      "source": "self-llm",
+      "path": "models/Kimi-VL/images/02-4.png",
+      "url": "https://raw.githubusercontent.com/datawhalechina/self-llm/master/models/Kimi-VL/images/02-4.png",
+      "rank": 1
+    },
+    {
+      "id": "kimi-vl-training-flow",
+      "title": "Kimi-VL pretraining flow",
+      "aliases": ["kimi-vl", "kimi vl", "kimi-vl training", "kimi-vl pretrain"],
+      "source": "self-llm",
+      "path": "models/Kimi-VL/images/02-5.png",
+      "url": "https://raw.githubusercontent.com/datawhalechina/self-llm/master/models/Kimi-VL/images/02-5.png",
+      "rank": 2
+    },
+    {
+      "id": "z-image-architecture",
+      "title": "Z-Image S3-DiT architecture",
+      "aliases": ["z-image", "z image", "z-image-turbo", "tongyi-mai/z-image", "tongyi-mai/z-image-turbo", "s3-dit"],
+      "source": "Z-Image",
+      "path": "assets/architecture.webp",
+      "url": "https://raw.githubusercontent.com/Tongyi-MAI/Z-Image/main/assets/architecture.webp",
+      "rank": 1
+    },
+    {
+      "id": "z-image-training-pipeline",
+      "title": "Z-Image training pipeline",
+      "aliases": ["z-image training", "z image training", "z-image-turbo training", "tongyi-mai/z-image-turbo"],
+      "source": "Z-Image",
+      "path": "assets/training_pipeline.jpg",
+      "url": "https://raw.githubusercontent.com/Tongyi-MAI/Z-Image/main/assets/training_pipeline.jpg",
+      "rank": 2
+    },
+    {
+      "id": "z-image-decoupled-dmd",
+      "title": "Z-Image Decoupled-DMD diagram",
+      "aliases": ["z-image decoupled dmd", "z image decoupled dmd", "decoupled-dmd", "z-image-turbo"],
+      "source": "Z-Image",
+      "path": "assets/decoupled-dmd.webp",
+      "url": "https://raw.githubusercontent.com/Tongyi-MAI/Z-Image/main/assets/decoupled-dmd.webp",
+      "rank": 3
+    },
+    {
+      "id": "z-image-dmdr",
+      "title": "Z-Image DMDR diagram",
+      "aliases": ["z-image dmdr", "z image dmdr", "dmdr", "z-image-turbo"],
+      "source": "Z-Image",
+      "path": "assets/DMDR.webp",
+      "url": "https://raw.githubusercontent.com/Tongyi-MAI/Z-Image/main/assets/DMDR.webp",
+      "rank": 4
+    },
+    {
+      "id": "wan21-video-dit-architecture",
+      "title": "Wan2.1 video DiT architecture",
+      "aliases": ["wan2.1", "wan 2.1", "wan2.1 video dit", "wan-ai/wan2.1-t2v-14b", "wan-ai/wan2.1-t2v-14b-diffusers", "wan-ai/wan2.1-i2v-14b-720p"],
+      "source": "Wan2.1",
+      "path": "assets/video_dit_arch.jpg",
+      "url": "https://raw.githubusercontent.com/Wan-Video/Wan2.1/main/assets/video_dit_arch.jpg",
+      "rank": 1
+    },
+    {
+      "id": "wan22-moe-architecture",
+      "title": "Wan2.2 MoE architecture",
+      "aliases": ["wan2.2", "wan 2.2", "wan2.2 moe", "wan-ai/wan2.2-t2v-a14b", "wan-ai/wan2.2-t2v-a14b-diffusers", "wan-ai/wan2.2-i2v-a14b-diffusers"],
+      "source": "Wan2.2",
+      "path": "assets/moe_arch.png",
+      "url": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/main/assets/moe_arch.png",
+      "rank": 1
+    },
+    {
+      "id": "wan22-moe-transition",
+      "title": "Wan2.2 MoE transition schedule",
+      "aliases": ["wan2.2", "wan 2.2", "wan2.2 moe transition", "wan 2.2 moe transition", "wan2.2 high-noise expert", "wan2.2 low-noise expert"],
+      "source": "Wan2.2",
+      "path": "assets/moe_2.png",
+      "url": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/main/assets/moe_2.png",
+      "rank": 2
+    },
+    {
+      "id": "wan22-vae",
+      "title": "Wan2.2 high-compression VAE diagram",
+      "aliases": ["wan2.2", "wan 2.2", "wan2.2 vae", "wan 2.2 vae", "wan2.2-ti2v-5b", "wan-ai/wan2.2-ti2v-5b", "wan-ai/wan2.2-ti2v-5b-diffusers"],
+      "source": "Wan2.2",
+      "path": "assets/vae.png",
+      "url": "https://raw.githubusercontent.com/Wan-Video/Wan2.2/main/assets/vae.png",
+      "rank": 3
+    },
+    {
+      "id": "hunyuanvideo-overall-architecture",
+      "title": "HunyuanVideo overall architecture",
+      "aliases": ["hunyuanvideo", "hunyuan video", "tencent/hunyuanvideo", "tencent-hunyuan/hunyuanvideo"],
+      "source": "HunyuanVideo",
+      "path": "assets/overall.png",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo/main/assets/overall.png",
+      "rank": 1
+    },
+    {
+      "id": "hunyuanvideo-backbone",
+      "title": "HunyuanVideo dual-stream to single-stream backbone",
+      "aliases": ["hunyuanvideo backbone", "hunyuan video backbone", "hunyuanvideo dual-stream", "hunyuanvideo single-stream"],
+      "source": "HunyuanVideo",
+      "path": "assets/backbone.png",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo/main/assets/backbone.png",
+      "rank": 2
+    },
+    {
+      "id": "hunyuanvideo-text-encoder",
+      "title": "HunyuanVideo MLLM text encoder",
+      "aliases": ["hunyuanvideo text encoder", "hunyuan video text encoder", "hunyuanvideo mllm"],
+      "source": "HunyuanVideo",
+      "path": "assets/text_encoder.png",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo/main/assets/text_encoder.png",
+      "rank": 3
+    },
+    {
+      "id": "hunyuanvideo-3d-vae",
+      "title": "HunyuanVideo 3D VAE",
+      "aliases": ["hunyuanvideo 3d vae", "hunyuan video 3d vae", "hunyuanvideo vae"],
+      "source": "HunyuanVideo",
+      "path": "assets/3dvae.png",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/HunyuanVideo/main/assets/3dvae.png",
+      "rank": 4
+    },
+    {
+      "id": "hunyuan3d2-system-overview",
+      "title": "Hunyuan3D 2.0 system overview",
+      "aliases": ["hunyuan3d", "hunyuan3d-2", "hunyuan3d 2", "hunyuan3d-2.0", "tencent-hunyuan/hunyuan3d-2"],
+      "source": "Hunyuan3D-2",
+      "path": "assets/images/system.jpg",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/main/assets/images/system.jpg",
+      "rank": 1
+    },
+    {
+      "id": "hunyuan3d2-architecture",
+      "title": "Hunyuan3D 2.0 two-stage architecture",
+      "aliases": ["hunyuan3d-2 architecture", "hunyuan3d 2 architecture", "hunyuan3d-2.0 architecture", "hunyuan3d-dit", "hunyuan3d-paint"],
+      "source": "Hunyuan3D-2",
+      "path": "assets/images/arch.jpg",
+      "url": "https://raw.githubusercontent.com/Tencent-Hunyuan/Hunyuan3D-2/main/assets/images/arch.jpg",
+      "rank": 2
+    },
+    {
+      "id": "flux1-architecture",
+      "title": "FLUX.1 architecture diagram",
+      "aliases": ["flux.1", "flux-1", "flux.1-dev", "flux-1-dev", "black-forest-labs/flux.1-dev"],
+      "source": "Flux.1-Architecture-Diagram",
+      "path": "flux_architecture_diagram.png",
+      "url": "https://raw.githubusercontent.com/brayevalerien/Flux.1-Architecture-Diagram/main/flux_architecture_diagram.png",
+      "rank": 1
+    }
+  ]
+}

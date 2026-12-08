@@ -1,0 +1,4 @@
+interface:
+  display_name: "vLLM 特性深度教程"
+  short_description: "基于本地 vLLM 源码为特性与子系统生成结构化中文深度教程"
+  default_prompt: "使用 $vllm-feature-tutorial 基于本地 vLLM 源码为该特性生成一份图文并茂的中文代码走读教程。"

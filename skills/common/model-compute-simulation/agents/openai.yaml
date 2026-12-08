@@ -1,0 +1,4 @@
+interface:
+  display_name: "模型算子 FLOPs 与 MFU 估算"
+  short_description: "生成 LLM 算子级计算模板、张量形状、FLOPs 与 MFU 评估"
+  default_prompt: "使用 $model-compute-simulation 分析该模型在指定 batch/seq/并行与 GPU（含 RDNA/MI355X/NVIDIA）下的算子 FLOPs 与 MFU。"

@@ -1,0 +1,4 @@
+interface:
+  display_name: "模型架构图检索与 SVG 绘制"
+  short_description: "检索公开原版架构图并核对配置/源码，联动 sketch-svg 绘制可编辑中文 SVG 架构图"
+  default_prompt: "使用 $model-architecture-diagram 检索该模型的原版架构参考、核对真实配置与源码，并联动 sketch-svg 绘制统一手绘风格的可编辑中文 SVG 模型架构图。"

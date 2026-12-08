@@ -1,0 +1,13 @@
+# 笔记仓库项目级挂载配置示例
+# 用法：
+#   python3 scripts/sync.py --profile profiles/notes.toml \
+#     --target /path/to/notes-repo/.agents/skills --exclude-git
+
+[meta]
+description = "笔记仓库专属技能（仅在 MkDocs 笔记站点仓库内挂载，避免污染全局技能列表）"
+
+[local]
+layers = []
+include = ["writing/mkdocs-admonitions"]
+exclude = []
+

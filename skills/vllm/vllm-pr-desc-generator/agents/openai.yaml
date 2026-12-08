@@ -1,0 +1,4 @@
+interface:
+  display_name: "vLLM PR 描述生成"
+  short_description: "根据本地 diff 或 GitHub PR 按 vLLM 最新模板生成精简英文 PR 标题与描述"
+  default_prompt: "使用 $vllm-pr-desc-generator 根据当前改动或指定 PR 编号，按 vLLM 模板生成精简的终态英文 PR 标题与描述。"

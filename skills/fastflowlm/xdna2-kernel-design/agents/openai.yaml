@@ -1,0 +1,4 @@
+interface:
+  display_name: "XDNA 2 算子设计与建模"
+  short_description: "面向 AMD XDNA 2 (AIE2P) 的空间映射、L1/L2 预算、DMA 重排与三级 Roofline 算子设计"
+  default_prompt: "使用 $xdna2-kernel-design 为该算子设计 XDNA 2 (AIE2P) 空间映射、L1/L2 预算与 DMA 数据流方案。"

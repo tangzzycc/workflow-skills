@@ -1,0 +1,4 @@
+interface:
+  display_name: "vLLM 模型结构深度教程"
+  short_description: "聚焦模型架构与数据流直觉，结合本地 vLLM 源码与 sketch-svg 绘出适合阅读的中文教程"
+  default_prompt: "使用 $vllm-model-tutorial 聚焦模型结构、核心创新与张量数据流，结合本地 vLLM 源码与 sketch-svg 可编辑 SVG 配图（禁用 Mermaid），撰写一篇适合人类阅读的中文深度教程。"
