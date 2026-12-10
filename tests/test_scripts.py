@@ -355,6 +355,43 @@ class TestSketchSvgFontDiscovery(unittest.TestCase):
             self.assertIn("title", tags, msg=str(svg))
             self.assertIn("desc", tags, msg=str(svg))
 
+    def test_mkdocs_tech_note_audit_catches_pitfalls(self) -> None:
+        import importlib.util
+
+        script_path = skill_lib.REPO_ROOT / "skills/writing/mkdocs-tech-note/scripts/audit_note.py"
+        spec = importlib.util.spec_from_file_location("audit_note", script_path)
+        assert spec and spec.loader
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        with tempfile.TemporaryDirectory() as td:
+            tmp = Path(td)
+            bad_md = tmp / "bad.md"
+            bad_md.write_text(
+                "---\ntitle: Demo\ntags:\n  - 中文标签\n  - vLLM\n  - vllm\n---\n\n"
+                "## 1. Formula $x^2$ in Heading\n\n"
+                "1. Top\n   - Three-space bullet\n\n"
+                "$$\\text{LUT\\_ONE} = 64$$\n",
+                encoding="utf-8",
+            )
+            errs = mod.audit_markdown(bad_md)
+            joined = "\n".join(errs)
+            self.assertIn("Non-English tag", joined)
+            self.assertIn("Duplicate tag", joined)
+            self.assertIn("Heading contains '$'", joined)
+            self.assertIn("3-space nested sub-bullet", joined)
+            self.assertIn("MathJax v3 literal backslash", joined)
+
+            good_md = tmp / "good.md"
+            good_md.write_text(
+                "---\ntitle: Clean Note\ntags:\n  - vLLM\n  - ROCm\n---\n\n"
+                "## 1. Clean Heading\n\n"
+                "1. Top\n    - Four-space bullet\n\n"
+                "$$\\mathrm{LUT\\_ONE} = 64$$\n",
+                encoding="utf-8",
+            )
+            self.assertEqual(mod.audit_markdown(good_md), [])
+
 
 class TestCommonSkillTools(unittest.TestCase):
     def test_model_compute_simulation_rdna_gpu_and_gemma4(self) -> None:

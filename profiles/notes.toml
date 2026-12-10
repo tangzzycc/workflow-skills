@@ -8,6 +8,6 @@ description = "笔记仓库专属技能（仅在 MkDocs 笔记站点仓库内挂
 
 [local]
 layers = []
-include = ["writing/mkdocs-admonitions"]
+include = ["writing/mkdocs-admonitions", "writing/mkdocs-tech-note"]
 exclude = []
 

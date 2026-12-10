@@ -6,6 +6,7 @@
 
 | 技能 | 用途 | 挂载范围 |
 | --- | --- | --- |
+| [mkdocs-tech-note](mkdocs-tech-note/SKILL.md) | MkDocs Material 深度技术笔记全流程写作、开篇架构海报与半粗体 SVG 规范、高频踩坑清单及一键构建后审计脚本 | 全局（`profiles/default.toml`）与笔记仓（`profiles/notes.toml`） |
 | [sketch-svg](sketch-svg/SKILL.md) | Excalidraw / Rough.js 手绘风格可编辑 SVG 技术图（Comic Shanns + 霞鹜文楷、紧凑数学上下标、三套配色与 5 类内置样例） | 全局（`profiles/default.toml`） |
 | [mkdocs-admonitions](mkdocs-admonitions/SKILL.md) | MkDocs Material 原生提示框（`!!! note / tip / warning / example / question / info / abstract`）与折叠块（`???`）排版规范 | 仅笔记仓（`profiles/notes.toml`） |
 
