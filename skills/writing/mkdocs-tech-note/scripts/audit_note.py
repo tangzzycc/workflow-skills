@@ -298,6 +298,10 @@ def audit_svg(svg_path: Path) -> list[str]:
                 seen.add(ch)
                 t = ch.text or ""
                 txts.append(t)
+                if re.search(r"[_^]\{|\}_|\}\^", t) or RAW_SVG_MATH_RE.search(t):
+                    errs.append(f"[SVG:{svg_path.name}] Raw LaTeX token left in math-label: {t!r}")
+                if t.startswith(" ") and ch.attrib.get("{http://www.w3.org/XML/1998/namespace}space") != "preserve":
+                    errs.append(f"[SVG:{svg_path.name}] Leading space in math-label <text> stripped by SVG2: {t!r}")
                 for c in t:
                     if 0x0300 <= ord(c) <= 0x036F:
                         errs.append(f"[SVG:{svg_path.name}] Combining mark U+{ord(c):04X} in {t!r}")
@@ -320,7 +324,7 @@ def audit_svg(svg_path: Path) -> list[str]:
                     errs.append(f"[SVG:{svg_path.name}] Combining mark U+{ord(c):04X} in {t!r}")
                 if fonts and not c.isspace() and not any(ord(c) in fonts[k][0] for k in ("Comic Shanns", "WenKaiSketch")):
                     errs.append(f"[SVG:{svg_path.name}] Missing embedded glyph {c!r}")
-            if RAW_SVG_MATH_RE.search(t):
+            if re.search(r"[_^]\{|\}_|\}\^", t) or RAW_SVG_MATH_RE.search(t):
                 errs.append(f"[SVG:{svg_path.name}] Raw LaTeX token left in text: {t!r}")
             x, y, fs = float(g.attrib.get("x", 0)), float(g.attrib.get("y", 0)), float(g.attrib.get("font-size", 14))
             anc = g.attrib.get("text-anchor", "start")
