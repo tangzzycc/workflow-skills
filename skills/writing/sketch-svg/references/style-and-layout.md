@@ -2,15 +2,29 @@
 
 ## 内置精选样例（按图型选用）
 
-本技能自带 5 张从实战笔记中精选的代表性 SVG（均由 `sketch_svg.cjs` 生成、内嵌完整 WOFF2 字体、无边界溢出）。绘图前按目标图型挑最接近的 1 张参考配色、留白与密度，无需每次通读全部样例：
+本技能自带 5 张从实战笔记中精选的代表性 SVG（均由 `sketch_svg.cjs` 生成、内嵌完整 WOFF2 字体、无边界溢出）。绘图前按目标图型挑最接近的 1 张参考配色、留白与**文字克制程度**，无需每次通读全部样例：
 
-| 图型原型 | 内置样例 | 尺寸与字号范围 | 重点借鉴内容 |
+| 图型原型 | 内置样例 | 尺寸与文字密度参考 | 重点借鉴内容 |
 | --- | --- | --- | --- |
-| 矩阵分块与数学公式 | [matrix-tiling-math.svg](../assets/examples/matrix-tiling-math.svg) | `1000×620`，正文 14–20 px | 深色实底对象色系、`svg.math()` 紧凑上下标（`B_r`、`K_j^T`）、逻辑范围虚线 |
-| 内存→寄存器多视图映射 | [memory-to-register-view.svg](../assets/examples/memory-to-register-view.svg) | `1000×450`，正文 14–20 px | 浅灰网格背景 + 深色局部高亮，用具体单 lane 例子展现“一份数据、两种视图” |
-| 多层软件/系统架构 | [layered-system-arch.svg](../assets/examples/layered-system-arch.svg) | `1000×500`，正文 12.6–19 px | 浅底深字四色卡片体系，清晰表达模块层次、源码目录与跨层边界 |
-| 前后/问题与优化双栏对比 | [before-after-comparison.svg](../assets/examples/before-after-comparison.svg) | `1000×435`，正文 12.5–18 px | 左右对照构图、红（冲突/瓶颈）与绿（化解/收益）语义色、网格槽位映射 |
-| 复杂流水线 / 状态表 / 队列组合 | [pipeline-lock-timeline.svg](../assets/examples/pipeline-lock-timeline.svg) | `1000×510`，正文 13–18 px | 表格 + 双缓冲时间线 + 环形队列多分区协同，高信息密度仍保持清爽留白 |
+| 矩阵分块与数学公式 | [matrix-tiling-math.svg](../assets/examples/matrix-tiling-math.svg) | `1000×620`，**仅 44 汉字**，14–20 px | **少字标杆**：深色实底对象色系、`svg.math()` 紧凑上下标（`B_r`、`K_j^T`）、逻辑范围虚线 |
+| 前后/问题与优化双栏对比 | [before-after-comparison.svg](../assets/examples/before-after-comparison.svg) | `1000×435`，**仅 59 汉字**，12.5–18 px | 左右对照构图、红（冲突/瓶颈）与绿（化解/收益）语义色、Bank 网格槽位一眼看懂 |
+| 内存→寄存器多视图映射 | [memory-to-register-view.svg](../assets/examples/memory-to-register-view.svg) | `1000×450`，**仅 61 汉字**，14–20 px | 浅灰网格背景 + 深色局部高亮，用具体单 lane 例子展现“一份数据、两种视图” |
+| 多层软件/系统架构 | [layered-system-arch.svg](../assets/examples/layered-system-arch.svg) | `1000×500`，**99 汉字、0 长句**，12.6–19 px | 浅底深字四色卡片体系，全是短名词标签，无解释性段落 |
+| 复杂流水线 / 状态表 / 队列组合 | [pipeline-lock-timeline.svg](../assets/examples/pipeline-lock-timeline.svg) | `1000×510`，**104 汉字**，13–18 px | 表格 + 双缓冲时间线 + 环形队列多分区协同，高信息密度仍保持清爽留白 |
+
+## 文字克制与对象化改写（反例 vs 正例）
+
+出现以下任一信号，说明文字过重，**必须先做文字瘦身与对象化重构**：
+- 单个矩形内超过 2 行文字，或单个标签像完整中文句子（带“因为/所以/从而/通过……实现/用于……”或句号）；
+- 整张常规横图汉字超过 `120` 字（矩阵/对比图超过 `80` 字）；
+- 删掉所有文字后，画面只剩一排彼此相同的矩形加直线箭头。
+
+| 容易犯错的“文字框”写法（❌ 禁止） | 正确的“视觉对象 + 极短标签”写法（✅ 推荐） |
+| --- | --- |
+| 框内写：`通过贪心装箱把不同分辨率图片打包进最小 Token Budget，不足部分填零后拷贝入固定缓冲` | 画 3 条不等宽色块 → 装入 `Budget 2048` 槽（尾部灰框标 `Pad`）→ `copy_` 箭指 `Input Buf` |
+| 框内写：`32 条线程按列访问相邻步长导致全部落入同一个 Bank 发生严重 32 路串行冲突` | 画 `Bank 0..31` 格子排 + 红色箭头全部汇入 `Bank 0`，仅标 `32-Way 冲突` |
+| 框内写：`DMA 异步预取下一轮输入块 k1 的同时，Compute Core 并行计算当前块 k0 以隐藏访存延迟` | 画上下两条对齐时间泳道：`DMA` 轨画 `k1`、`Core` 轨同列画 `k0`，仅标 `重叠隐藏` |
+| 框内写：`多模态输入与文本共用同一份底层权重，在 Attention 入口按框架分叉` | 画一份共享模块块，末端直接分出 3 条彩色轨道箭头，每条轨道仅贴框架短名 |
 
 ## 字号以页面实际显示为准
 

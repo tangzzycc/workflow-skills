@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-stdlib%20only-2ea44f?style=flat-square)
 ![Compatible](https://img.shields.io/badge/Agents-Copilot%20CLI%20%7C%20Codex%20CLI-2f80ed?style=flat-square)
-![Skills](https://img.shields.io/badge/Skills-15-6f42c1?style=flat-square)
+![Skills](https://img.shields.io/badge/Skills-16-6f42c1?style=flat-square)
 
 面向 **GitHub Copilot CLI** 与 **OpenAI Codex CLI** 的自包含、分层式 AI Agent Skills 管理仓库。
 
@@ -30,6 +30,7 @@
 | `common` | [llm-serving-capacity-planner](skills/common/llm-serving-capacity-planner/SKILL.md) | 解析 vLLM / SGLang 启动日志，拆解权重、KV Cache 与 Graph 显存占用并估算并发上限（含 ROCm UMA） | 全局 |
 | `common` | [perf-optimize-report](skills/common/perf-optimize-report/SKILL.md) | 将本轮会话的性能优化整理为“Motivation → 实现 → 实测收益 + 原理补课”中文教程与零依赖 SVG 性能图 | 全局 |
 | `writing` | [mkdocs-tech-note](skills/writing/mkdocs-tech-note/SKILL.md) | MkDocs Material 深度技术笔记统一写作规范、开篇架构速查海报与半粗体 SVG 规范、高频踩坑清单及一键构建后审计脚本 | 全局 + 笔记仓 |
+| `writing` | [pr-deep-dive-note](skills/writing/pr-deep-dive-note/SKILL.md) | 拉取单个或关联 GitHub PR，系统撰写详解优化设计、核心源码修改与实测收益的中文深度技术笔记（联动 `sketch-svg` 与 `plot_perf.py`） | 全局 |
 | `writing` | [sketch-svg](skills/writing/sketch-svg/SKILL.md) | Excalidraw / Rough.js 手绘风格可编辑 SVG 技术图（内嵌 Comic Shanns + 霞鹜文楷、紧凑数学上下标与 5 类内置样例） | 全局 |
 | `writing` | [mkdocs-admonitions](skills/writing/mkdocs-admonitions/SKILL.md) | MkDocs Material 原生提示框（`!!!`）与折叠块（`???`）排版规范及 HTML 渲染核查 | 笔记仓（`profiles/notes.toml`） |
 | `vllm` | [vllm-feature-tutorial](skills/vllm/vllm-feature-tutorial/SKILL.md) | 基于本地 vLLM 源码为特性与子系统生成中文深度代码走读教程（支持联动 `sketch-svg`） | 全局 |

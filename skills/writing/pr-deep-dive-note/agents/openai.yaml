@@ -1,0 +1,4 @@
+interface:
+  display_name: "PR 深度解析笔记"
+  short_description: "拉取 GitHub PR 数据，整理详尽讲解优化设计、源码修改与实测收益的中文技术笔记（SVG 配图）"
+  default_prompt: "使用 $pr-deep-dive-note 拉取该 PR 的改动与讨论，撰写一份详尽讲解优化设计、核心源码修改与实测收益的中文深度技术笔记（使用 sketch-svg 配图，禁用 Mermaid）。"

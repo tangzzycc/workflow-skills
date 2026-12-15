@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-stdlib%20only-2ea44f?style=flat-square)
 ![Compatible](https://img.shields.io/badge/Agents-Copilot%20CLI%20%7C%20Codex%20CLI-2f80ed?style=flat-square)
-![Skills](https://img.shields.io/badge/Skills-15-6f42c1?style=flat-square)
+![Skills](https://img.shields.io/badge/Skills-16-6f42c1?style=flat-square)
 
 A self-contained, layered repository of reusable AI Agent Skills designed for **GitHub Copilot CLI** and **OpenAI Codex CLI**.
 
@@ -30,6 +30,7 @@ Skills are organized by domain under `skills/` and mounted as flat symlinks into
 | `common` | [llm-serving-capacity-planner](skills/common/llm-serving-capacity-planner/SKILL.md) | Parse vLLM / SGLang startup logs to break down weight, KV cache, and graph memory usage and estimate max concurrency (including ROCm UMA) | Global |
 | `common` | [perf-optimize-report](skills/common/perf-optimize-report/SKILL.md) | Turn session performance optimizations into illustrated Chinese tutorials (Motivation, Implementation, Measured Gains, Background) with zero-dependency SVG charts | Global |
 | `writing` | [mkdocs-tech-note](skills/writing/mkdocs-tech-note/SKILL.md) | Author and audit MkDocs Material technical notes with opening vertical architecture posters, zero-bloat SVG Semi-Bold hierarchy, MathJax/TOC/list pitfall guardrails, and an automated post-build auditor | Global + Notes repo |
+| `writing` | [pr-deep-dive-note](skills/writing/pr-deep-dive-note/SKILL.md) | Turn single or linked GitHub PRs into structured Chinese deep-dive notes covering optimization design, source walkthroughs, and measured gains with editable SVG figures | Global |
 | `writing` | [sketch-svg](skills/writing/sketch-svg/SKILL.md) | Create and refine editable Excalidraw/Rough.js hand-drawn technical SVGs with embedded Comic Shanns + LXGW WenKai fonts, compact math scripts, and 5 bundled exemplars | Global |
 | `writing` | [mkdocs-admonitions](skills/writing/mkdocs-admonitions/SKILL.md) | Structure and polish MkDocs Material native admonitions (`!!!`) and collapsible blocks (`???`) with HTML render verification | Notes repo (`profiles/notes.toml`) |
 | `vllm` | [vllm-feature-tutorial](skills/vllm/vllm-feature-tutorial/SKILL.md) | Generate structured Chinese code-walkthrough tutorials for vLLM features and subsystems from local source checkouts (integrates with `sketch-svg`) | Global |

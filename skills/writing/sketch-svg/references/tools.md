@@ -105,22 +105,28 @@ node /path/to/work/draw.cjs /path/to/work/fonts.json /path/to/work/example.svg \
 
 检查 `Q_i`、`K_j^T`、`B_r`、`B_c` 的视觉间距和上下标对齐；`getBBox()` 的文本盒可能含 advance，不能用它代替实际 ink 度量去把下标推远。定位大范围越界可以使用 `getBBox()`，同时目视检查对象内部留白、相邻标签和线条。
 
-### 2. 无浏览器时的静态核查（兜底）
+### 2. 无浏览器时的静态核查与文字密度检查（兜底）
 
-若当前环境未安装 Chromium / Playwright，至少用 Python 做一次 XML 合法性、内嵌字体与文本坐标边距检查，并在交付说明中注明未执行浏览器视觉复核：
+若当前环境未安装 Chromium / Playwright，至少用 Python 做一次 XML 合法性、内嵌字体、文本坐标边距与**文字密度**检查，并在交付说明中注明未执行浏览器视觉复核：
 
 ```bash
 python3 -c '
-import sys, xml.etree.ElementTree as ET
+import re, sys, xml.etree.ElementTree as ET
 from pathlib import Path
 raw = Path(sys.argv[1]).read_text(encoding="utf-8")
 tree = ET.fromstring(raw)
 _, _, w, h = [float(v) for v in tree.attrib["viewBox"].split()]
 assert "Comic Shanns" in raw and "WenKaiSketch" in raw and "font-license" in raw
+texts = ["".join(el.itertext()).strip() for el in tree.iter() if el.tag.endswith("text")]
+texts = [t for t in texts if t]
+cjk = sum(sum(1 for c in t if "\u4e00" <= c <= "\u9fff") for t in texts)
+prose = [t for t in texts if sum(1 for c in t if "\u4e00" <= c <= "\u9fff") > 20 or re.search(r"因为|所以|从而|因此|。", t)]
 oob = [el.text for el in tree.iter() if el.tag.endswith("text") and (
     float(el.attrib.get("x", 0)) < 4 or float(el.attrib.get("x", 0)) > w - 4 or
     float(el.attrib.get("y", 0)) < 10 or float(el.attrib.get("y", 0)) > h - 4)]
-print(f"OK: viewBox=({w:.0f}x{h:.0f}), out_of_margin={len(oob)}")
+print(f"OK: viewBox=({w:.0f}x{h:.0f}), out_of_margin={len(oob)}, cjk={cjk}, prose_like={len(prose)}")
+if h < 900 and (cjk > 120 or len(prose) > 1):
+    print("WARN: 图内文字偏多，请把解释性句子挪回正文、改用图形对象表达:", prose[:3])
 ' /path/to/output.svg
 ```
 

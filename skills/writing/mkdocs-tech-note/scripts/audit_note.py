@@ -376,6 +376,27 @@ def audit_svg(svg_path: Path) -> list[str]:
                 errs.append(f"[SVG:{svg_path.name}] Visible text-on-line hit: {txt[:45]!r}")
                 break
 
+    # Guard non-poster mechanism SVGs against becoming text-heavy "boxed PPT" diagrams.
+    if h_svg < 900:
+        text_items = [item[2].strip() for item in els if item[0] == "text" and item[2].strip()]
+        cjk_total = sum(sum(1 for c in t if "\u4e00" <= c <= "\u9fff") for t in text_items)
+        prose_hits = [
+            t
+            for t in text_items
+            if sum(1 for c in t if "\u4e00" <= c <= "\u9fff") > 22
+            or re.search(r"因为|所以|从而|因此|通过.{2,}实现|。", t)
+        ]
+        if cjk_total > 180:
+            errs.append(
+                f"[SVG:{svg_path.name}] Text-heavy mechanism SVG ({cjk_total} CJK chars > 180); "
+                f"move explanations to Markdown prose and keep short labels on visual objects"
+            )
+        if len(prose_hits) >= 3:
+            errs.append(
+                f"[SVG:{svg_path.name}] Too many prose-like sentences inside SVG ({len(prose_hits)} >= 3): "
+                f"{prose_hits[0][:36]!r}"
+            )
+
     return errs
 
 

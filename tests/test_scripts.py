@@ -659,5 +659,82 @@ class TestFastFlowLMSkillTools(unittest.TestCase):
             self.assertTrue(any("--pmode" in msg for msg in payload["findings"]))
 
 
+class TestPrDeepDiveNoteTools(unittest.TestCase):
+    def _load_mod(self):
+        import importlib.util
+
+        script = skill_lib.REPO_ROOT / "skills/writing/pr-deep-dive-note/scripts/fetch_pr_note_data.py"
+        spec = importlib.util.spec_from_file_location("fetch_pr_note_data", script)
+        assert spec and spec.loader
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+
+    def test_parse_pr_ref_variants_and_truncation(self) -> None:
+        mod = self._load_mod()
+        self.assertEqual(
+            mod.parse_pr_ref("https://github.com/vllm-project/vllm/pull/35963/files"),
+            ("vllm-project/vllm", 35963),
+        )
+        self.assertEqual(mod.parse_pr_ref("ROCm/vllm#1234"), ("ROCm/vllm", 1234))
+        self.assertEqual(mod.parse_pr_ref("#42", default_repo="FastFlowLM/FastFlowLM"), ("FastFlowLM/FastFlowLM", 42))
+        self.assertEqual(mod.parse_pr_ref("99"), ("vllm-project/vllm", 99))
+        with self.assertRaises(ValueError):
+            mod.parse_pr_ref("not-a-pr-ref")
+
+        sample_diff = "line1\nline2\nline3\n"
+        self.assertEqual(mod.truncate_diff(sample_diff, max_chars=100), sample_diff)
+        truncated = mod.truncate_diff(sample_diff, max_chars=12)
+        self.assertIn("line1\nline2\n", truncated)
+        self.assertIn("diff truncated", truncated)
+
+        summary = mod.summarize_pr_payload(
+            {
+                "repo": "vllm-project/vllm",
+                "pr": {"number": 35963, "title": "ViT Full CUDA Graph", "state": "MERGED", "additions": 100, "deletions": 5},
+                "files": [{"filename": "a.py"}],
+                "issue_comments": [{"id": 1}],
+                "review_comments": [{"id": 2}, {"id": 3}],
+            }
+        )
+        self.assertIn("vllm-project/vllm#35963", summary)
+        self.assertIn("1 files, 3 comments", summary)
+
+    def test_audit_svg_rejects_wordy_mechanism_svg_and_passes_exemplars(self) -> None:
+        import importlib.util
+
+        script = skill_lib.REPO_ROOT / "skills/writing/mkdocs-tech-note/scripts/audit_note.py"
+        spec = importlib.util.spec_from_file_location("audit_note", script)
+        assert spec and spec.loader
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+
+        # All 5 bundled sketch-svg exemplars must remain well under the text-bloat guard
+        for svg in sorted((skill_lib.REPO_ROOT / "skills/writing/sketch-svg/assets/examples").glob("*.svg")):
+            errs = [e for e in mod.audit_svg(svg) if "Text-heavy" in e or "prose-like" in e]
+            self.assertEqual(errs, [], msg=f"{svg.name}: {errs}")
+
+        # A synthetic wordy "boxed PPT" mechanism SVG must be flagged
+        wordy_svg = (
+            '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="460" viewBox="0 0 1000 460">\n'
+            '<title>Wordy</title><desc>Wordy</desc><metadata id="font-license">MIT</metadata>\n'
+            '<defs><style>@font-face{font-family:"Comic Shanns";}@font-face{font-family:"WenKaiSketch";}</style></defs>\n'
+            '<text x="40" y="60" font-size="14">因为每次调用都会产生大量主机侧发射开销，所以我们必须先捕获完整图。</text>\n'
+            '<text x="40" y="120" font-size="14">通过贪心装箱实现不同分辨率图片的自动合批并减少多余计算浪费。</text>\n'
+            '<text x="40" y="180" font-size="14">因此推理热路径只需要原地拷贝数据到固定缓冲即可直接回放完成。</text>\n'
+            '<text x="40" y="240" font-size="14">如果输入超过最大预算阈值，那么系统会自动退回到常规动态执行分支，避免出现越界异常和静默错误。</text>\n'
+            '<text x="40" y="300" font-size="14">此外在多卡数据并行模式下，各个工作进程独立处理分片后再经集合通信汇总全部输出张量。</text>\n'
+            '<text x="40" y="360" font-size="14">最终可以在不牺牲精度的前提下显著缩短视觉编码阶段延迟并提升整机吞吐能力。</text>\n'
+            '</svg>\n'
+        )
+        with tempfile.TemporaryDirectory() as td:
+            p = Path(td) / "wordy.svg"
+            p.write_text(wordy_svg, encoding="utf-8")
+            errs = mod.audit_svg(p)
+            joined = "\n".join(errs)
+            self.assertIn("Text-heavy mechanism SVG", joined)
+            self.assertIn("prose-like sentences", joined)
+
+
 if __name__ == "__main__":
     unittest.main()
