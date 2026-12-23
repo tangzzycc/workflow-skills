@@ -41,7 +41,7 @@ description: >
     python3 <skill-dir>/scripts/plot_perf.py <spec.json> <out_dir>/images/<name>.svg
     ```
     保留 `<spec.json>` 在 `data/` 中方便复现重绘。
-  - **机制 / 总览 / Before-After / 时间线示意图（禁用 Mermaid）**：一律联动 [sketch-svg](../../writing/sketch-svg/SKILL.md) 绘制可编辑手绘 SVG（参考其内置的 `layered-system-arch.svg`、`before-after-comparison.svg`、`pipeline-lock-timeline.svg` 原型）。
+  - **机制 / 总览 / Before-After / 时间线示意图（禁用 Mermaid）**：一律联动 [sketch-svg](../../writing/sketch-svg/SKILL.md) 绘制可编辑手绘 SVG（可参考 `system-architecture.svg`、`lock-order-timeline.svg`、`memory-layout.svg` 样例）。
 - **结尾自测**：附 3–5 道思考题（答案放 `<details>` 折叠块），帮助复盘内化。
 
 ## 交付前核对

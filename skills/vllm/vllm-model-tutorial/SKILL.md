@@ -17,7 +17,7 @@ description: >
 3. **配图严禁使用 Mermaid**：所有架构总图、层排布、注意力/MoE/多模态数据流与变体对比图，一律使用可编辑手绘 SVG：
    - **整网架构 / 宏观拓扑**：联动 [model-architecture-diagram](../../common/model-architecture-diagram/SKILL.md) 检索原版参考 + 核对配置与源码 + 通过 [sketch-svg](../../writing/sketch-svg/SKILL.md) 输出统一风格的可编辑中文 SVG。
    - **局部机制与张量变换**（如 MLA 低秩投影、SWA + Global 混合层与 KV 共享、MoE 路由、ViT Patch 压缩）：直接调用 [sketch-svg](../../writing/sketch-svg/SKILL.md) 绘制具体矩阵、槽位或数据流 SVG。
-   - **按需配图、宁缺毋滥**：只为正文难以一眼看清的难点画图，不硬凑固定图数。
+   - **按需配图**：难懂的步骤配图，正文两句话能说清的不画；字数与画法以 `sketch-svg` 为准。
 
 ## 工作流
 
@@ -33,7 +33,7 @@ description: >
 3. **按需量化算力/显存直觉**：若需要展示各模块 FLOPs 或 KV 占比，可调用 [model-compute-simulation](../../common/model-compute-simulation/SKILL.md) 获取精准代表层数据。
 
 ### 3. 编写教程与配图
-写作节奏、弹性主线与可读性细则见 [style-guide.md](references/style-guide.md)：
+写法遵循 [原理型写法](../../writing/mkdocs-tech-note/references/theory-notes.md)，与 vLLM 相关的取舍见 [style-guide.md](references/style-guide.md)：
 
 - **开篇直击设计动机**：1–2 段说清该模型要解决的核心痛点、相对标准 Decoder/前代的 2–4 个关键改动，配 1 张整网架构 SVG 与精简核心超参表。
 - **围绕架构亮点展开**：按“问题 → 结构设计 → 贯穿小例子与形状/公式闭合 → SVG 机制图”逐个讲透核心模块（如混合层排布、特殊 Attention、MoE、多模态编码器）。
@@ -44,5 +44,6 @@ description: >
 - [ ] 全文**零 Mermaid**，所有架构/机制图均由 `model-architecture-diagram` / `sketch-svg` 生成可编辑 SVG 且链接可用
 - [ ] 全文重心在**模型结构与数据流直觉**，章节因模型而异、段落连贯自然，无机械套模板废话
 - [ ] 超参、层排布、张量形状与公式全部经 `config.json` / 本地源码核实并闭合
-- [ ] 文首注明分析依据的模型版本、vLLM commit 与更新日期
+- [ ] 导语或参考中写明模型版本与 vLLM commit，源码链接固定到该 commit
+- [ ] 正文跳过折叠框仍完整，难点有 `??? tip "直观理解：……"`
 

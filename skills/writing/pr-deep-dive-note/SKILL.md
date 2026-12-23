@@ -59,18 +59,18 @@ python3 <skill-dir>/scripts/fetch_pr_note_data.py \
 ## 3. 配图与排版规范（严禁 Mermaid）
 
 - **严禁生成任何 Mermaid 代码块**。
-- **机制 / Before-After / 执行流程 / 时间线图**：一律联动 [sketch-svg](../sketch-svg/SKILL.md) 绘制“少字、重对象、零压线”的可编辑手绘 SVG（优先选用 `before-after-comparison.svg`、`layered-system-arch.svg` 或 `pipeline-lock-timeline.svg` 原型；视觉层级与防压线规则遵循 [海报与配图视觉规范](../mkdocs-tech-note/references/poster-and-svg-guide.md)，**PR 笔记不在开篇放 Models 竖版大海报**）。
+- **机制 / Before-After / 执行流程 / 时间线图**：一律联动 [sketch-svg](../sketch-svg/SKILL.md) 绘制“少字、重对象、零压线”的可编辑手绘 SVG（可参考 `system-architecture.svg`、`lock-order-timeline.svg`、`memory-layout.svg` 样例；字数、颜色语义和构建方式以该技能为准）。
 - **PR 实测性能对比柱状图**：若 PR 给出多组基线 vs 优化实测数据，可调用 [plot_perf.py](../../common/perf-optimize-report/scripts/plot_perf.py) 生成零依赖带百分比标注的 SVG 柱状图。
 - **技术术语与行文**：中文正文为主，GPU/NPU 与引擎高频术语（如 `Tile`、`Wave32`、`Warp`、`Lane`、`Block`、`Slot`、`Stride`、`Ping-Pong`、`Prefill`、`Decode`）保留英文不生硬直译；以连贯因果段落为主，克制表格数量。
 - **MkDocs Material 站点适配**：若输出到 MkDocs 笔记站点，遵循 [mkdocs-tech-note](../mkdocs-tech-note/SKILL.md) 与 [mkdocs-admonitions](../mkdocs-admonitions/SKILL.md) 的全部红线：
-  - YAML Front Matter：`title` 写核心优化主题（不把冰冷 PR 号塞成主标题、绝不写 `$...$`），`description` ≤ 65 字，`tags` 纯英文去重；
-  - 用 `??? info "PR 与源码依据"` 折叠 PR 公开链接、作者、状态、Commit 与规模；
+  - YAML Front Matter：`title` 写核心优化主题（不把冰冷 PR 号塞成主标题、绝不写 `$...$`），`description` 25–45 字，`tags` 纯英文去重；
+  - 写法遵循 [工程型写法](../mkdocs-tech-note/references/engineering-notes.md)：开头先讲问题，难点的通俗解释放 `??? tip "直观理解：……"`；PR 链接、作者、状态与 Commit 放篇末 `??? info "PR 与源码依据"`；
   - 严禁出现任何本地磁盘路径；MathJax 含下划线正体用 `\mathrm{...}`；嵌套子列表严格 4 空格；提示框用单数 `tip`。
 
 ## 4. 交付与验收
 
 - 默认落盘到用户指定路径（未指定时写入当前工作区 `./docs/` 下的合理位置，不要写进本技能目录），临时 JSON 与绘图脚本留在 `/tmp/` 或临时工作目录。
-- 若写入 MkDocs 笔记站点，交付前执行严格构建并调用 [audit_note.py](../mkdocs-tech-note/scripts/audit_note.py) 完成 Markdown + HTML + SVG 零压线审计（不加 `--require-poster`）：
+- 若写入 MkDocs 笔记站点，交付前执行严格构建并调用 [audit_note.py](../mkdocs-tech-note/scripts/audit_note.py) 完成 Markdown + HTML + SVG 零压线审计：
 
 ```bash
 NO_MKDOCS_2_WARNING=1 mkdocs build --strict

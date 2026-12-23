@@ -8,7 +8,68 @@
 
 以下命令中的 `<skill-dir>` 指本技能所在目录（例如 `~/.agents/skills/sketch-svg`）；临时例子写入工作目录，最终只把目标 SVG 放入目标项目的发布图片目录。
 
-## 字体包
+## 绘图模块与一键构建（默认用法）
+
+一篇笔记写一个 `.cjs` 模块，每张图是一个条目：
+
+```js
+'use strict';
+module.exports = {
+  'demo/gqa-heads': {
+    h: 190, seed: 1211,
+    title: '8:1 GQA',
+    desc: '16 个 Q 头分成两组，每组 8 个头共用一个 K、V 头。',
+    draw(k, {C}) {
+      k.title('8:1 GQA');
+      k.cells(120, 60, 16, 44, 30, {color: () => 'full', label: i => i});
+      k.t(108, 80, 'Q', {anchor: 'end'});
+      for (let g = 0; g < 2; g++) {
+        const x = 120 + g * 352;
+        k.dim(x + 4, x + 348, 104, '', {side: 'b'});
+        k.go([[x + 176, 106], [x + 176, 126]]);
+        k.box(x + 116, 130, 120, 32, `K, V ${g}`, {tone: 'lin', solid: true});
+      }
+      k.t(108, 151, 'KV', {anchor: 'end', color: C.lin.t});
+    },
+  },
+};
+```
+
+```bash
+python3 <skill-dir>/scripts/build_figures.py figures/demo.cjs --out assets/<领域> --work /tmp/fig/demo
+```
+
+输出为 `assets/<领域>/demo/gqa-heads.svg`。`--only <名称片段>` 只构建部分图，`--check` 不写入目标目录。`--work` 目录保留 PNG 预览，逐张查看。
+
+脚本检查标签宽过框、文字重叠与越界、压线、可见字符数、高度、缺字和裸 LaTeX。文字重叠和预览需要 Playwright 与 Chromium，缺少时会跳过并提示，此时在交付说明里写明没有做浏览器检查。
+
+### 组件
+
+坐标单位是画布像素，`y` 对文字是基线，对图形是上边。`tone` 是[颜色语义](style-and-layout.md#颜色语义)里的键；加 `-` 后缀（如 `'lin-'`）取浅色，`null` 为空格。
+
+| 组件 | 作用 |
+| --- | --- |
+| `title(s)` | 左上角标题 |
+| `t(x, y, s, o)`、`note(...)`、`tag(...)` | 标签、灰色辅助文字、带底色的线上标签；默认居中，`anchor` 可改 |
+| `m(x, y, 'W', {sub, sup})` | 带上下标的符号 |
+| `box(x, y, w, h, label, {tone, solid, dash})` | 方框；`label` 可为两行数组 |
+| `strip(x, y, w, label)` | 归一化、RoPE 一类的细条 |
+| `trapV(cx, y, wTop, wBot, h, label)`、`trapH(x, cy, hL, hR, w, label)` | 升降维梯形 |
+| `cells(x, y, n, w, h, {color, label, vertical})` | 一排或一列格子 |
+| `grid(x, y, rows, cols, s, color)` | 网格，`color(r, c)` 返回颜色键 |
+| `hatch(x, y, w, h)`、`stack(x, y, w, h, n)`、`frame(x, y, w, h, {label})` | 斜线块、叠放、虚线分组框 |
+| `op(cx, cy, '+' / 'x' / '.')`、`sw(cx, cy)` | 运算符、二选一开关 |
+| `go(points, {tone, dash, head})` | 折线箭头；`head: false` 为线段 |
+| `dim(a, b, at, label, {side})`、`zoom(...)` | 尺寸标注、局部放大引线 |
+| `wave(...)`、`image(...)`、`legend(x, y, items)` | 波形、小图、图例 |
+
+组件不够时，在自己的模块里写局部函数，用 `k.shape(k.generator.polygon(...))`、`k.polyline`、`k.ellipse` 组合。
+
+## 底层接口
+
+下面几节是 `kit.cjs` 之下的字体打包与 `SketchSvg` 接口，只在不用组件时需要。
+
+### 字体包
 
 先将全部图内标签写入 UTF-8 文件，例如 `labels.txt`，再运行：
 
@@ -28,7 +89,7 @@ python3 <skill-dir>/scripts/prepare_fonts.py \
 
 输出 JSON 包含内嵌字体 CSS、完整许可证、字符覆盖和 Comic Shanns 的 glyph ink 度量。`text()` 会拒绝缺失的字符，提示重新生成字体包，防止悄悄回退为系统中文字体。此工具不自动改变既有 SVG；由生成器使用新的字体包写出最终图。
 
-## 一个小型生成器
+### 不用组件的最小生成器
 
 以下例子画输入、计算和输出关系，并演示 `Q_i` 与 `K_j^T`。作为 API 使用示例，布局应按实际笔记内容重写。
 
@@ -85,7 +146,7 @@ node /path/to/work/draw.cjs /path/to/work/fonts.json /path/to/work/example.svg \
   "<skill-dir>/scripts/sketch_svg.cjs"
 ```
 
-## API 约定
+### `SketchSvg` 接口
 
 - `rectangle(x, y, width, height, options, attrs)`、`ellipse(cx, cy, width, height, options, attrs)`、`line(x1, y1, x2, y2, options, attrs)`、`polyline(points, options, attrs)` 接受 Rough.js 参数；`attrs` 用于 `id`、`data-*` 等 SVG 属性。
 - `arrow(points, options, attrs)` 沿给定折线绘制，末端加稳定箭头；`options.headSize` 默认为 7。避让与起止位置由布局决定。
@@ -105,29 +166,12 @@ node /path/to/work/draw.cjs /path/to/work/fonts.json /path/to/work/example.svg \
 
 检查 `Q_i`、`K_j^T`、`B_r`、`B_c` 的视觉间距和上下标对齐；`getBBox()` 的文本盒可能含 advance，不能用它代替实际 ink 度量去把下标推远。定位大范围越界可以使用 `getBBox()`，同时目视检查对象内部留白、相邻标签和线条。
 
-### 2. 无浏览器时的静态核查与文字密度检查（兜底）
+### 2. 无浏览器时
 
-若当前环境未安装 Chromium / Playwright，至少用 Python 做一次 XML 合法性、内嵌字体、文本坐标边距与**文字密度**检查，并在交付说明中注明未执行浏览器视觉复核：
+用审计脚本做静态检查，并在交付说明里写明没有做浏览器检查：
 
 ```bash
-python3 -c '
-import re, sys, xml.etree.ElementTree as ET
-from pathlib import Path
-raw = Path(sys.argv[1]).read_text(encoding="utf-8")
-tree = ET.fromstring(raw)
-_, _, w, h = [float(v) for v in tree.attrib["viewBox"].split()]
-assert "Comic Shanns" in raw and "WenKaiSketch" in raw and "font-license" in raw
-texts = ["".join(el.itertext()).strip() for el in tree.iter() if el.tag.endswith("text")]
-texts = [t for t in texts if t]
-cjk = sum(sum(1 for c in t if "\u4e00" <= c <= "\u9fff") for t in texts)
-prose = [t for t in texts if sum(1 for c in t if "\u4e00" <= c <= "\u9fff") > 20 or re.search(r"因为|所以|从而|因此|。", t)]
-oob = [el.text for el in tree.iter() if el.tag.endswith("text") and (
-    float(el.attrib.get("x", 0)) < 4 or float(el.attrib.get("x", 0)) > w - 4 or
-    float(el.attrib.get("y", 0)) < 10 or float(el.attrib.get("y", 0)) > h - 4)]
-print(f"OK: viewBox=({w:.0f}x{h:.0f}), out_of_margin={len(oob)}, cjk={cjk}, prose_like={len(prose)}")
-if h < 900 and (cjk > 120 or len(prose) > 1):
-    print("WARN: 图内文字偏多，请把解释性句子挪回正文、改用图形对象表达:", prose[:3])
-' /path/to/output.svg
+python3 <skill-dir>/../mkdocs-tech-note/scripts/audit_note.py --md <笔记.md> --svg <图.svg>
 ```
 
 如果修改了笔记引用或布局，使用项目已有 MkDocs 构建方式，并在真实页面核对加载、通栏宽度和窄屏溢出。仅修改技能时无需全站重建。

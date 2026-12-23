@@ -16,6 +16,7 @@ L1_USABLE_BYTES = 63 * 1024        # 64 KiB minus ~1 KiB stack/RTP
 L1_TOTAL_BYTES = 64 * 1024
 L1_BANK_BYTES = 16 * 1024
 MEMTILE_BYTES = 512 * 1024         # 512 KiB per MemTile column
+DMA_BYTES_PER_CLK = {"xdna2": 8.0, "xdna1": 4.0}  # one stream channel, one direction
 
 # Exact bytes per element (supports block-floating-point & packed sub-byte formats)
 DTYPE_BYTES_MAP: dict[str, float] = {
@@ -207,10 +208,12 @@ def calc_roofline(
 ) -> dict[str, Any]:
     """Classify bottleneck across L1, L2 (MemTile), and Shim/DDR Roofline levels.
 
-    On-chip DMA bandwidth per cycle per column (32-bit / 4 B per DMA channel):
-      - Compute Tile L1: 4 cores/col * 2 in-ch * 4 B = 32 B/clk/col
-      - MemTile L2:      1 tile/col  * 6 ch    * 4 B = 24 B/clk/col
-      - ShimTile:        1 tile/col  * 2 ch    * 4 B =  8 B/clk/col
+    One-way DMA bandwidth per cycle per column, with B = 8 bytes per channel on XDNA 2
+    (AIE2P, 64-bit streams) and 4 bytes on XDNA 1 (AIE2, 32-bit streams):
+      - Compute Tile L1: 4 cores/col * 2 in-ch * B = 64 B/clk/col on XDNA 2
+      - MemTile L2:      1 tile/col  * 6 ch    * B = 48 B/clk/col on XDNA 2
+      - ShimTile:        1 tile/col  * 2 ch    * B = 16 B/clk/col on XDNA 2
+    The MemTile and ShimTile widths are inferred from the shared stream switch, not measured.
     On-chip ridge points are therefore frequency-invariant and depend on ops_per_tile_clk!
     """
     eff_cols = cols if cols is not None else (8 if arch == "xdna2" else 4)
@@ -226,9 +229,10 @@ def calc_roofline(
 
     chip_ops_clk = total_cores * tile_ops_clk
     # Per-cycle DMA bandwidth ceilings across active columns
-    bw_l1_clk = eff_cols * 32.0    # 4 cores * 2 ch * 4 B
-    bw_l2_clk = eff_cols * 24.0    # 1 MemTile * 6 ch * 4 B
-    bw_shim_clk = eff_cols * 8.0   # 1 ShimTile * 2 ch * 4 B
+    ch_bytes = DMA_BYTES_PER_CLK[arch]
+    bw_l1_clk = eff_cols * cores_per_col * 2 * ch_bytes
+    bw_l2_clk = eff_cols * 6 * ch_bytes
+    bw_shim_clk = eff_cols * 2 * ch_bytes
 
     ridges: dict[str, float] = {
         "l1": round(chip_ops_clk / bw_l1_clk, 1),

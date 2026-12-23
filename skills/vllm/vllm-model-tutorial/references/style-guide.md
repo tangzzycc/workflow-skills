@@ -16,49 +16,21 @@
 - **公式先交代符号再展开**：写出符号、张量形状、轴含义与假设前提；复杂公式配合具体数值或图示消化。
 - **代码短小精准**：只节选体现该模型独特结构的代码（如打包 QKV 切分、特殊门控、KV 共享映射、多模态拼接），标注精确文件路径与分支/commit；说明“为何这样写”和输入输出变化，不逐行翻译代码。
 
-## 三、弹性内容主线（按模型实际特性增删）
+## 三、内容主线（按模型实际特性增删）
 
-```markdown
-# <模型名> 结构解析与 vLLM 实现要点
+1. **开头**：相对标准 Decoder 或上一代改了哪几处，关键数字，全文的几个结论；随后放整网图。
+2. **规格与单层数据流**：只列影响结构、计算量和显存的参数。
+3. **层排布**：混合层比例、KV 共享、残差与 Norm 位置。
+4. **核心模块**：挑该模型真正不同的 1–3 个，每个讲清定义、推导、取舍和代价，配一张机制图。
+5. **Prefill 与 Decode**：用真实尺寸算 FLOPs、KV 字节和瓶颈。
+6. **vLLM 实现**：权重映射与融合、KV Cache 组、Attention backend、多模态拼接、后端差异。
+7. **参数核算与参考**。
 
-> **模型版本**: `<model-id>`（依据 `config.json` 与官方报告）
-> **vLLM 源码**: `<branch>` @ `<short SHA>` · **更新日期**: YYYY-MM-DD
+标题不编号，写机制名加要点。
 
-## 1. 设计动机与架构全景
-- 1–2 段直切痛点：相比标准 Decoder 或上一代，最本质的 2–4 处结构变化是什么
-- 整网宏观架构 SVG（通过 `model-architecture-diagram` + `sketch-svg` 绘制）
-- 精简核心超参表（仅列影响结构、计算量与显存的关键参数；同系列多规格可并列对比）
+## 四、配图
 
-## 2. 宏观层排布与主干骨架（混合层 / 特殊拓扑模型重点写）
-- 混合层周期与比例（SWA vs Global、Linear/GDN vs Full Attention、Dense vs MoE）
-- KV 共享 / Skip 复用、Per-Layer Embedding、残差连接与 Norm 位置（Pre/Post/QK-Norm）
-- 配 1 张层排布与 KV 共享拓扑 SVG（`sketch-svg`）
-
-## 3. 核心结构模块深挖（按模型真实创新挑 1–3 个写透）
-- Attention 创新：GQA / MLA 低秩压缩 / 稀疏索引 / 输出门控 / RoPE 变体
-- FFN / MoE：Router、Top-K、共享专家、门控激活、激活参数比例
-- 多模态分支（仅 VLM / Omni）：Vision/Audio Encoder、Patch/Token 压缩、投影与模态融合位置
-- 投机/扩展头（如有）：MTP / Draft Head 如何接在主干上
-- 每个难点配闭合小算例 + 1 张聚焦对象变化的 `sketch-svg` 机制图
-
-## 4. 一次前向的张量流与计算/显存直觉
-- 用具体输入尺寸串联 `Embedding → 代表层内部每步 shape → LM Head`
-- 按需结合 `model-compute-simulation` 给出 Attention vs FFN/MoE 的 FLOPs 与 KV 字节直觉
-
-## 5. vLLM 中的关键实现落点
-- 只讲 vLLM 针对上述结构的关键工程处理：模型入口与 `load_weights` 权重映射/融合打包、异构 KV Cache 组与 Attention Backend 选择、多模态 `inputs_embeds` 拼接、关键融合算子或硬件后端差异（CUDA / ROCm）
-- 文末附紧凑的「关键源码索引表」（模块 | 文件路径 | 核心类/函数）
-```
-
-## 四、配图铁律（严禁 Mermaid）
-
-- **全文禁止出现任何 Mermaid 代码块**（不画 Mermaid flowchart、sequenceDiagram、classDiagram）。
-- **整网架构图**：优先联动 `model-architecture-diagram` 查公开原版参考并核对 `config.json` / 源码，再用 `sketch-svg` 绘制风格统一的可编辑中文 SVG。
-- **局部机制图**：直接调用 `sketch-svg`，按图型选用对应内置原型：
-  - 宏观多层 / 多模态链路 / 混合层排布 → 浅底深字卡片色系（参考 `layered-system-arch.svg`）
-  - 单层矩阵投影 / 注意力分块 / 张量维度变换 → 深色实底白字 + `svg.math()` 紧凑上下标（参考 `matrix-tiling-math.svg`）
-  - 架构演进 / KV 共享前后 / 变体对比 → 左右双栏对比色系（参考 `before-after-comparison.svg`）
-- **宁缺毋滥**：文字两句就能说清的线性流程不要画图；一般整篇 1–3 张高信息密度 SVG 即可。引用方式保持可点击原图：
+禁用 Mermaid。整网图按 [整网架构图画法](../../../common/model-architecture-diagram/references/whole-network-figure.md)，机制图按 [sketch-svg](../../../writing/sketch-svg/SKILL.md)。图紧跟在解释它的段落旁边，引用保持可点击原图：
 
 ```markdown
 [![图注说明](images/model-overview.svg)](images/model-overview.svg)

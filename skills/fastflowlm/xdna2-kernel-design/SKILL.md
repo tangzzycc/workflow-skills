@@ -27,14 +27,16 @@ description: >
 **切忌把不同算子的 Roofline 拐点混为一谈**（XDNA 2 拐点取决于有效算力屋顶与 DMA 带宽之比）：
 
 - **纯矩阵乘（GEMM）硬件峰值拐点**（频率无关，因算力与片上 DMA 均随 HCLK 线性缩放）：
-  - `INT8` / `BFP16`（`512 MAC/clk = 1024 Ops/clk/核`）：**`CompTile L1 = 128.0`**、**`MemTile L2 = 170.7`**、**`Shim = 512.0 Ops/B`**（若对标 1.8 GHz 58.98 TOPS 与实测 ~50 GB/s LPDDR5X，主存拐点高达 **~1,180 Ops/B**）。
-  - `INT8 × INT4`（`1024 MAC/clk`）：L1 / L2 / Shim 拐点翻倍至 **`256.0 / 341.3 / 1024.0 Ops/B`**。
-- **FlashAttention 融合核有效拐点**（Wang et al., arXiv:2609.21264 §5.2）：因 Softmax 占约 57% 指令，有效屋顶降至 **`202 FLOP/clk/核`**（8.4 TFLOP/s @ 1.3 GHz），对应拐点 **`L1 = 25.2`、`L2 = 33.7`、`Shim = 101.0 FLOP/B`**（比 XDNA 1 高 **3.15×**）。
+  - `INT8` / `BFP16`（`512 MAC/clk = 1024 Ops/clk/核`）：**`CompTile L1 = 64.0`**、**`MemTile L2 = 85.3`**、**`Shim = 256.0 Ops/B`**（若对标 1.8 GHz 58.98 TOPS 与实测 ~50 GB/s LPDDR5X，主存拐点高达 **~1,180 Ops/B**）。
+  - `INT8 × INT4`（`1024 MAC/clk`）：L1 / L2 / Shim 拐点翻倍至 **`128.0 / 170.7 / 512.0 Ops/B`**。
+- **FlashAttention 融合核有效拐点**（Wang et al., arXiv:2609.21264 §5.2）：因 Softmax 占约 57% 指令，有效屋顶降至 **`202 FLOP/clk/核`**（8.4 TFLOP/s @ 1.3 GHz），按每通道 8 B/拍换算，拐点为 **`L1 = 12.6`、`L2 = 16.8`、`Shim = 50.5 FLOP/B`**。论文按 4 B/拍计算，原文写的是 `25.2 / 33.7 / 101.0`，引用时要换算。
+
+XDNA 2 每条 DMA 通道按 8 B/拍计算，XDNA 1 为 4 B/拍，依据见[架构规则](references/aie2p-architecture-rules.md)第 3 节。8 列各用一条 Shim 读通道在 1.8 GHz 下合计 115 GB/s，已超过约 50 GB/s 的 DDR 有效带宽，所以大矩阵的瓶颈通常在 DDR，多开 Shim 通道没有用。
 
 先按具体工作负载调用确定性脚本核算三级算术强度（OI）：
 
 ```bash
-# 纯 BFP16/INT8 GEMM 算子（默认 workload=gemm-bfp16，L1/L2/Shim 拐点 128/170.7/512）
+# 纯 BFP16/INT8 GEMM 算子（默认 workload=gemm-bfp16，L1/L2/Shim 拐点 64/85.3/256）
 python3 <skill-dir>/scripts/xdna2_budget_calc.py roofline \
   --workload gemm-bfp16 --flops 134217728 --bytes-l1 524288 --bytes-l2 1048576 --bytes-ddr 262144 \
   --hclk 1800 --ddr-bw-gbs 50

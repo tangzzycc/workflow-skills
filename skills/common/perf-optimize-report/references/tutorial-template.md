@@ -107,7 +107,7 @@ The reader did the work with an agent and wants to understand it, not just see i
 - **Analogies** for abstract ideas (e.g. CUDA graph = 录好的宏，一次回放；multi-stream = 两条流水线并行).
   Keep them short and follow each with the precise statement.
 - **配图（严禁 Mermaid）** — 原则是每处关键优化至少配一张清晰 SVG，加开篇总览图：
-  - 系统总览、数据流、Before/After 结构对比、stream/kernel 时间线与内存/张量布局，一律联动 `sketch-svg` 绘制可编辑手绘 SVG（按图型选用内置原型，如 `layered-system-arch.svg`、`before-after-comparison.svg`、`pipeline-lock-timeline.svg`、`matrix-tiling-math.svg`）。
+  - 系统总览、数据流、Before/After 结构对比、stream/kernel 时间线与内存/张量布局，一律联动 `sketch-svg` 绘制可编辑手绘 SVG（按图型选用内置原型，如 `system-architecture.svg`、`lock-order-timeline.svg`、`memory-layout.svg`、`matrix-tiling-math.svg`）。
   - 实测性能柱状对比图统一用 `scripts/plot_perf.py` 生成独立 SVG，并在 `data/` 保留 JSON spec。
 - **Tables** for before/after metrics, kernel lists, config differences, code locations.
 - **Callouts**: `> **关键洞察**:`, `> **注意**:`, `> **常见误区**:`.

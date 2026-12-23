@@ -29,9 +29,9 @@
 | `common` | [torch-profiler-layer-track](skills/common/torch-profiler-layer-track/SKILL.md) | 为 Perfetto trace 添加已核验 0-based `L0/L1/...` 层号引导与 ≤10 条紧凑 GPU 显示轨道（不改动时间戳） | 全局 |
 | `common` | [llm-serving-capacity-planner](skills/common/llm-serving-capacity-planner/SKILL.md) | 解析 vLLM / SGLang 启动日志，拆解权重、KV Cache 与 Graph 显存占用并估算并发上限（含 ROCm UMA） | 全局 |
 | `common` | [perf-optimize-report](skills/common/perf-optimize-report/SKILL.md) | 将本轮会话的性能优化整理为“Motivation → 实现 → 实测收益 + 原理补课”中文教程与零依赖 SVG 性能图 | 全局 |
-| `writing` | [mkdocs-tech-note](skills/writing/mkdocs-tech-note/SKILL.md) | MkDocs Material 深度技术笔记统一写作规范、开篇架构速查海报与半粗体 SVG 规范、高频踩坑清单及一键构建后审计脚本 | 全局 + 笔记仓 |
+| `writing` | [mkdocs-tech-note](skills/writing/mkdocs-tech-note/SKILL.md) | MkDocs Material 深度技术笔记写作：原理型与工程型两套写法、折叠框里的直观解释、渲染排错清单与构建后审计脚本 | 全局 + 笔记仓 |
 | `writing` | [pr-deep-dive-note](skills/writing/pr-deep-dive-note/SKILL.md) | 拉取单个或关联 GitHub PR，系统撰写详解优化设计、核心源码修改与实测收益的中文深度技术笔记（联动 `sketch-svg` 与 `plot_perf.py`） | 全局 |
-| `writing` | [sketch-svg](skills/writing/sketch-svg/SKILL.md) | Excalidraw / Rough.js 手绘风格可编辑 SVG 技术图（内嵌 Comic Shanns + 霞鹜文楷、紧凑数学上下标与 5 类内置样例） | 全局 |
+| `writing` | [sketch-svg](skills/writing/sketch-svg/SKILL.md) | Excalidraw / Rough.js 手绘风格可编辑 SVG 技术图（内嵌 Comic Shanns + 霞鹜文楷），带绘图组件、一键构建检查脚本与 5 张样例 | 全局 |
 | `writing` | [mkdocs-admonitions](skills/writing/mkdocs-admonitions/SKILL.md) | MkDocs Material 原生提示框（`!!!`）与折叠块（`???`）排版规范及 HTML 渲染核查 | 笔记仓（`profiles/notes.toml`） |
 | `vllm` | [vllm-feature-tutorial](skills/vllm/vllm-feature-tutorial/SKILL.md) | 基于本地 vLLM 源码为特性与子系统生成中文深度代码走读教程（支持联动 `sketch-svg`） | 全局 |
 | `vllm` | [vllm-model-tutorial](skills/vllm/vllm-model-tutorial/SKILL.md) | 聚焦模型结构、创新机制与张量数据流，结合本地 vLLM 源码与 `sketch-svg` 可编辑 SVG 配图撰写适合人类阅读的中文深度教程 | 全局 |

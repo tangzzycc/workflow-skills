@@ -63,16 +63,22 @@
 
 ## 3. 三级 Roofline 拐点：务必区分“纯 GEMM 硬件峰值”与“融合核有效屋顶”
 
-每条 DMA 通道宽 32-bit（4 B/clk），8 列满配每周期片上理论带宽为 `CompTile L1 = 32×2×4 = 256 B/clk`、`MemTile L2 = 8×6×4 = 192 B/clk`、`Shim = 8×2×4 = 64 B/clk`（@1.3 GHz 对应 `332.8 / 249.6 / 83.2 GB/s`；@1.8 GHz 对应 `460.8 / 345.6 / 115.2 GB/s`，但实测 LPDDR5X 有效带宽约 `45–55 GB/s`）。
+XDNA 2 每条 DMA 通道单方向按 **8 B/拍**计算，XDNA 1 为 4 B/拍。依据：
+
+- mlir-aie 编程指南在 npu2 上追踪到 [2 KiB 约用 256 拍传完](https://github.com/Xilinx/mlir-aie/blob/a6271fef6c0d848b4dac4a1055ededcf7fbd1f88/programming_guide/section-4/section-4c/README.md?plain=1#L376-L380)。
+- HRX 的[硬件参考](https://github.com/ROCm/hrx-system/blob/ca2bea57ff07ab64cc8ec3b6ce21e08dd39e349b/docs/reference/amd/xdna/interconnects.md?plain=1#L13-L18)引用 AM027：AIE-ML v2 流交换每拍 64 位，上一代为 32 位。
+- MemTile 与 ShimTile 的 8 B/拍由同一套流交换推断，没有找到单独的测量。
+
+8 列满配每拍带宽为 `CompTile L1 = 32×2×8 = 512 B`、`MemTile L2 = 8×6×8 = 384 B`、`Shim = 8×2×8 = 128 B`，@1.8 GHz 对应 `922 / 691 / 230 GB/s`。DDR 有效带宽约 `45–55 GB/s`，远低于 Shim 上限。检查单核分块时，一块输入的传输拍数是“字节数 / 8”，不应超过计算拍数。
 
 | 工作负载 / 屋顶模型 | 单核有效算力 | CompTile L1 拐点 | MemTile L2 拐点 | Shim 理论拐点 | 实测 DDR(~50 GB/s) 拐点 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **纯 GEMM（INT8 / BFP16 峰值）** | `1,024 Ops/clk` | **128.0 Ops/B** | **170.7 Ops/B** | **512.0 Ops/B** | **~1,180 Ops/B**（@1.8 GHz） |
-| **纯 GEMM（INT8 × INT4 峰值）** | `2,048 Ops/clk` | **256.0 Ops/B** | **341.3 Ops/B** | **1,024.0 Ops/B** | **~2,359 Ops/B**（@1.8 GHz） |
-| **FlashAttention 融合核（XDNA 2）** | `202 FLOP/clk` | **25.2 FLOP/B** | **33.7 FLOP/B** | **101.0 FLOP/B** | ~168 FLOP/B（@1.3 GHz, 8.4 TF/s） |
+| **纯 GEMM（INT8 / BFP16 峰值）** | `1,024 Ops/clk` | **64.0 Ops/B** | **85.3 Ops/B** | **256.0 Ops/B** | **~1,180 Ops/B**（@1.8 GHz） |
+| **纯 GEMM（INT8 × INT4 峰值）** | `2,048 Ops/clk` | **128.0 Ops/B** | **170.7 Ops/B** | **512.0 Ops/B** | **~2,359 Ops/B**（@1.8 GHz） |
+| **FlashAttention 融合核（XDNA 2）** | `202 FLOP/clk` | **12.6 FLOP/B** | **16.8 FLOP/B** | **50.5 FLOP/B** | ~168 FLOP/B（@1.3 GHz, 8.4 TF/s） |
 | **FlashAttention 融合核（XDNA 1 对比）** | `64.2 FLOP/clk` | 8.0 FLOP/B | 10.7 FLOP/B | 32.1 FLOP/B | ~21 FLOP/B（@1.0 GHz, 1.03 TF/s） |
 
-> 关键说明：`25.2 / 33.7 / 101.0 FLOP/B` 出自 Wang et al.（arXiv:2609.21264 §5.2）对融合 FlashAttention 核的指令计数屋顶（5304 条指令中约 3000 条为 Softmax，有效屋顶 202 FLOP/clk/核），**绝不能直接拿来判定纯 GEMM 是否已进入算力受限区**！
+> 关键说明：表中 FlashAttention 的 XDNA 2 拐点已换算为 8 B/拍，原文按 4 B/拍写作 `25.2 / 33.7 / 101.0 FLOP/B`，出自 Wang et al.（arXiv:2609.21264 §5.2）对融合 FlashAttention 核的指令计数屋顶（5304 条指令中约 3000 条为 Softmax，有效屋顶 202 FLOP/clk/核），**绝不能直接拿来判定纯 GEMM 是否已进入算力受限区**！
 
 ## 4. 高效编码范式与硬件锁寄存器
 

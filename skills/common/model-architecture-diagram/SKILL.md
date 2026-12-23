@@ -38,19 +38,15 @@ python3 <skill-dir>/scripts/model_architecture_diagram.py "<model name>"
 - **核心模块与维度**：`hidden_size`、Q/KV 头数与 `head_dim`、Attention 机制（MHA / GQA / MLA / 稀疏索引器）、FFN/MoE（总专家数、激活数 `top-k`、共享专家）、Norm/RoPE/门控/残差连接位置。
 - **多模态与扩展路径**（如适用）：Vision/Audio Encoder、Patch/Token 压缩投影器、Connector、MTP/Draft Head。
 
-### 第 3 步：联动 `sketch-svg` 绘制可编辑模型架构 SVG
+### 第 3 步：用 `sketch-svg` 绘制
 
-读取并严格遵循 [sketch-svg](../../writing/sketch-svg/SKILL.md) 的视觉规范、字体打包与生成器流程：
+读 [sketch-svg](../../writing/sketch-svg/SKILL.md)，按它的字数限额、颜色语义和构建脚本画图。先选一个视角：
 
-1. **选型与配色**：
-   - **宏观架构 / 混合层栈 / 多模态全链路**：优先采用 `sketch-svg` 的**浅底深字卡片色系**（参考 `layered-system-arch.svg`），为不同功能子系统固定稳定语义色（如输入/Embedding、Attention、MoE/FFN、KV Cache、多模态 Encoder）。
-   - **单层内部张量变换 / 矩阵维度展开**（如 MLA 低秩投影、GQA 共享 KV、Router→Experts）：可配合**深色实底白字色系**（参考 `matrix-tiling-math.svg`）并用 `svg.math()` 排版紧凑上下标与张量形状。
-   - **架构演进或变体对比**（如 Dense vs MoE、Gemma 4 四规格对比、KV 共享前后）：采用**左右/上下对照布局**（参考 `before-after-comparison.svg`）。
-2. **避免信息过载**：单张架构图聚焦一个清晰视角（例如“整网混合层拓扑 + KV 共享”或“单层 Decoder 内部数据流”）；若整网和多模态细节都很多，优先拆分为两张清爽的 SVG，不要把 40 层全硬塞进拥挤的小框里。
-3. **生成与复核**：
-   - 收集全部标签 → 用 `sketch-svg/scripts/prepare_fonts.py` 生成临时 `fonts.json`（内嵌 Comic Shanns + 霞鹜文楷 WOFF2）。
-   - 编写临时生成器脚本调用 `sketch-svg/scripts/sketch_svg.cjs`（固定随机种子 `seed`），输出最终 `.svg` 到用户指定路径（默认当前工作目录或目标笔记 `assets/` 目录）。
-   - 逐项核对模块连接方向、共享输入分叉、维度标注与源码/配置一致，再完成浏览器渲染检查或 `sketch-svg` 规定的静态 XML/边距核查。
+- **整网图**：层带加一层展开，画法和接线核对见 [整网架构图画法](references/whole-network-figure.md)。
+- **单个机制**：GQA 分组、MoE 路由、状态更新、掩码等，用格子、梯形和网格画真实数量，每张只讲一件事。
+- **变体对比**：两者共用坐标轴或同一把尺，只画不同之处。只有参数不同时改用 Markdown 表格。
+
+图里写出模块名，不写解释、账单和规格胶囊。构建通过后逐张查看预览，核对接线、数量和名称。
 
 ## 索引来源与常见消歧提示
 
@@ -63,7 +59,7 @@ python3 <skill-dir>/scripts/model_architecture_diagram.py "<model name>"
 
 ## 交付清单
 
-1. 最终生成的可编辑 `.svg` 文件路径（临时生成器脚本与 `fonts.json` 留在临时目录，不污染目标发布目录）。
+1. 最终的可编辑 `.svg` 路径和对应的绘图模块。字体包和预览图留在临时目录。
 2. 若第 1 步命中了公开原版架构图，一并附上原图参考链接与来源归属。
 3. 简短注明本次绘制所依据的 `config.json` / 源码版本，以及视觉复核方式（浏览器实测或静态核查）。
 

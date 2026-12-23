@@ -392,6 +392,19 @@ class TestSketchSvgFontDiscovery(unittest.TestCase):
             )
             self.assertEqual(mod.audit_markdown(good_md), [])
 
+            tiring = tmp / "tiring.md"
+            tiring.write_text(
+                "---\ntitle: Demo\n---\n\n# Demo\n\n!!! abstract \"摘要\"\n\n    彻底解决！\n\n"
+                "## 1. 背景\n\n正文。\n\n## 3.6 与 3.8 的差异\n\n正文。\n",
+                encoding="utf-8",
+            )
+            notes = "\n".join(mod.style_notes(tiring))
+            self.assertIn("opens with a box", notes)
+            self.assertIn("1 numbered headings", notes)
+            self.assertIn("hype words", notes)
+            self.assertIn("exclamation marks", notes)
+            self.assertEqual(mod.style_notes(good_md), ["1 numbered headings, e.g. ## 1. Clean Heading"])
+
 
 class TestCommonSkillTools(unittest.TestCase):
     def test_model_compute_simulation_rdna_gpu_and_gemma4(self) -> None:
@@ -525,7 +538,7 @@ class TestFastFlowLMSkillTools(unittest.TestCase):
         self.assertFalse(p2["fits_with_qo_headroom"])
         self.assertAlmostEqual(p2["kib"]["total_kv"], 512.0)
 
-        # Roofline (GEMM peak): 50 Ops/B on L2 is memory-bound vs true GEMM L2 ridge 170.7!
+        # Roofline (GEMM peak, 8 B/clk per channel): 50 Ops/B on L2 is memory-bound vs ridge 85.3
         res_rf_gemm = subprocess.run(
             [
                 sys.executable, str(script), "--json", "roofline",
@@ -534,19 +547,19 @@ class TestFastFlowLMSkillTools(unittest.TestCase):
             capture_output=True, text=True, check=True,
         )
         p3_gemm = json.loads(res_rf_gemm.stdout)
-        self.assertAlmostEqual(p3_gemm["levels"]["l2"]["ridge_ops_per_byte"], 170.7)
+        self.assertAlmostEqual(p3_gemm["levels"]["l2"]["ridge_ops_per_byte"], 85.3)
         self.assertEqual(p3_gemm["primary_bottleneck"], "l2_bandwidth_bound")
 
-        # Roofline (FlashAttention Wang et al. §5.2): L1=25.2, L2=33.7, Shim=101.0; OI_L2=32 -> l2_bandwidth_bound
+        # Roofline (FlashAttention ceiling 202 FLOP/clk at 8 B/clk): L2=16.8; OI_L2=16 -> l2_bandwidth_bound
         res_rf_fa = subprocess.run(
             [
                 sys.executable, str(script), "--json", "roofline",
-                "--workload", "flashattention", "--flops", "32000", "--bytes-l2", "1000", "--arch", "xdna2",
+                "--workload", "flashattention", "--flops", "16000", "--bytes-l2", "1000", "--arch", "xdna2",
             ],
             capture_output=True, text=True, check=True,
         )
         p3_fa = json.loads(res_rf_fa.stdout)
-        self.assertAlmostEqual(p3_fa["levels"]["l2"]["ridge_ops_per_byte"], 33.7)
+        self.assertAlmostEqual(p3_fa["levels"]["l2"]["ridge_ops_per_byte"], 16.8)
         self.assertEqual(p3_fa["primary_bottleneck"], "l2_bandwidth_bound")
 
         # TOPS: 8 cols full npu4 DPM 0..7 table (8 entries; DPM 7 @ 1800 MHz -> 58.98 exact, 58 driver int)
@@ -709,7 +722,7 @@ class TestPrDeepDiveNoteTools(unittest.TestCase):
         mod = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(mod)
 
-        # All 5 bundled sketch-svg exemplars must remain well under the text-bloat guard
+        # All bundled sketch-svg exemplars must stay within the visible-character limits
         for svg in sorted((skill_lib.REPO_ROOT / "skills/writing/sketch-svg/assets/examples").glob("*.svg")):
             errs = [e for e in mod.audit_svg(svg) if "Text-heavy" in e or "prose-like" in e]
             self.assertEqual(errs, [], msg=f"{svg.name}: {errs}")
@@ -734,6 +747,17 @@ class TestPrDeepDiveNoteTools(unittest.TestCase):
             joined = "\n".join(errs)
             self.assertIn("Text-heavy mechanism SVG", joined)
             self.assertIn("prose-like sentences", joined)
+
+            # The same text passes the character limit as a whole-network figure, and height is capped.
+            labels = "".join(f'<text x="40" y="{40 + i * 20}" font-size="14">{"GQA RMSNorm" * 2}</text>' for i in range(12))
+            svg = wordy_svg[: wordy_svg.index("<text")] + labels + "</svg>"
+            for stem, too_many in (("plain", True), ("demo-network", False), ("demo-poster", False)):
+                q = Path(td) / f"{stem}.svg"
+                q.write_text(svg, encoding="utf-8")
+                self.assertEqual("Text-heavy" in "\n".join(mod.audit_svg(q)), too_many, msg=stem)
+            tall = Path(td) / "tall-network.svg"
+            tall.write_text(svg.replace("0 0 1000 460", "0 0 1000 1300"), encoding="utf-8")
+            self.assertIn("1300 tall", "\n".join(mod.audit_svg(tall)))
 
 
 if __name__ == "__main__":

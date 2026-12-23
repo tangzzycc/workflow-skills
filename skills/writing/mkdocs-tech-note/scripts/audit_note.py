@@ -9,7 +9,11 @@ Checks:
    leaked into right-hand TOC sidebar, zero broken local links or images.
 3. Referenced SVGs: XML validity, embedded Comic Shanns + WenKaiSketch fonts, zero
    combining diacritics (U+0300..U+036F), zero raw LaTeX tokens, painter-order-aware
-   text-vs-stroke collision check, and (when fontTools is installed) exact glyph coverage.
+   text-vs-stroke collision check, visible-character and height limits, and (when fontTools
+   is installed) exact glyph coverage.
+4. Writing style of the Markdown source (reported as WARN, never fails the audit; skip it for
+   faithful translations with --translation): boxes before the opening paragraphs, long
+   descriptions, numbered headings, hype words, exclamation marks, heavy bold, long sentences.
 
 Standard library only (Python 3.11+); uses fontTools automatically if available.
 """
@@ -37,6 +41,13 @@ LOCAL_PATH_RE = re.compile(
 RAW_SVG_MATH_RE = re.compile(
     r"_\{|\^\{|\^T|\^2|\^-|->|<=|\balpha_|\bbeta_|\bdelta\b|\btheta\b|\bsqrt\(|(?<!\w)[a-z]_[a-z0-9]\b"
 )
+
+# Visible non-space characters allowed per figure. Whole-network figures carry "poster" or
+# "network" in the file name.
+FIGURE_CHAR_LIMIT = 190
+NETWORK_CHAR_LIMIT = 400
+MAX_FIGURE_HEIGHT = 900
+HYPE_RE = re.compile(r"彻底|极致|完美|碾压|暴降|暴涨|绝技|黄金比例|第一性原理|颠覆|神器|杀手锏|一网打尽|丝滑")
 
 
 def parse_frontmatter(md_text: str) -> tuple[dict[str, object], str]:
@@ -101,7 +112,55 @@ def audit_markdown(md_path: Path) -> list[str]:
     return errs
 
 
-def audit_html(html_path: Path, *, require_poster: bool = False) -> tuple[list[str], list[Path]]:
+def style_notes(md_path: Path) -> list[str]:
+    """Advisory checks for original notes: what makes a note tiring to read."""
+    fm, body = parse_frontmatter(md_path.read_text(encoding="utf-8"))
+    notes: list[str] = []
+    desc = str(fm.get("description", ""))
+    if len(desc) > 60:
+        notes.append(f"description has {len(desc)} characters, aim for 25-45")
+
+    prose: list[str] = []
+    numbered: list[str] = []
+    in_fence = in_math = False
+    opening_seen = False
+    for line in body.splitlines():
+        s = line.strip()
+        if s.startswith(("```", "~~~")):
+            in_fence = not in_fence
+            continue
+        if s.startswith("$$"):
+            in_math = in_math != (s.count("$$") == 1)
+            continue
+        if in_fence or in_math or not s:
+            continue
+        if re.match(r"^#{2,6}\s+\d+(\.\d+)*[.、]\D", s):
+            numbered.append(s)
+        if s.startswith("#"):
+            continue
+        if not opening_seen:
+            opening_seen = True
+            if re.match(r"^(!!!|\?\?\?)", s):
+                notes.append(f"note opens with a box instead of the problem: {s[:50]}")
+        if not s.startswith(("|", "<", "[![", "![", "!!!", "???")):
+            prose.append(s)
+    if numbered:
+        notes.append(f"{len(numbered)} numbered headings, e.g. {numbered[0][:40]}")
+    text = "\n".join(prose)
+    plain = re.sub(r"`[^`]*`|\$[^$]*\$|\]\([^)]*\)", "", text)
+    for label, hits in (("hype words", HYPE_RE.findall(plain)), ("exclamation marks", re.findall("！", plain))):
+        if hits:
+            notes.append(f"{len(hits)} {label}: {'、'.join(sorted(set(hits)))}")
+    bold = len(re.findall(r"\*\*[^*\n]+\*\*", text))
+    if bold > 6 and bold * 1000 > 4 * len(plain):
+        notes.append(f"{bold} bold spans in {len(plain)} characters, keep one or two per section")
+    long = [x for x in re.split(r"[。！？\n]", plain) if sum("\u4e00" <= c <= "\u9fff" for c in x) > 90]
+    if long:
+        notes.append(f"{len(long)} sentences over 90 Chinese characters, e.g. {long[0].strip()[:40]}")
+    return notes
+
+
+def audit_html(html_path: Path, *, require_overview: bool = False) -> tuple[list[str], list[Path]]:
     errs: list[str] = []
     svg_paths: list[Path] = []
     raw = html_path.read_text(encoding="utf-8")
@@ -154,8 +213,10 @@ def audit_html(html_path: Path, *, require_poster: bool = False) -> tuple[list[s
         errs.append("[HTML] Local path leaked in rendered article text")
 
     imgs = re.findall(r'<img\b[^>]*src="([^"]+)"', art)
-    if require_poster and (not imgs or "poster" not in imgs[0]):
-        errs.append(f"[HTML] First image is not an opening architecture poster: {imgs[:1]}")
+    if require_overview:
+        first_h2 = art.find("<h2")
+        if not re.search(r"<img\b", art[:first_h2] if first_h2 >= 0 else art):
+            errs.append("[HTML] No overview figure before the first section")
     for src in imgs:
         if src.startswith(("http://", "https://", "data:")):
             continue
@@ -260,8 +321,8 @@ def audit_svg(svg_path: Path) -> list[str]:
 
     vb = [float(v) for v in rt.attrib.get("viewBox", "0 0 1000 600").split()]
     w_svg, h_svg = vb[2], vb[3]
-    if h_svg >= 900 and 'paint-order="stroke fill"' not in raw:
-        errs.append(f"[SVG:{svg_path.name}] Tall poster lacks Semi-Bold visual hierarchy (paint-order='stroke fill')")
+    if h_svg > MAX_FIGURE_HEIGHT:
+        errs.append(f"[SVG:{svg_path.name}] Figure is {h_svg:.0f} tall (> {MAX_FIGURE_HEIGHT}); split it by topic")
 
     fonts: dict[str, tuple[dict[int, str], dict[str, tuple[int, int]], int]] = {}
     if TTFont is not None:
@@ -376,26 +437,22 @@ def audit_svg(svg_path: Path) -> list[str]:
                 errs.append(f"[SVG:{svg_path.name}] Visible text-on-line hit: {txt[:45]!r}")
                 break
 
-    # Guard non-poster mechanism SVGs against becoming text-heavy "boxed PPT" diagrams.
-    if h_svg < 900:
-        text_items = [item[2].strip() for item in els if item[0] == "text" and item[2].strip()]
-        cjk_total = sum(sum(1 for c in t if "\u4e00" <= c <= "\u9fff") for t in text_items)
-        prose_hits = [
-            t
-            for t in text_items
-            if sum(1 for c in t if "\u4e00" <= c <= "\u9fff") > 22
-            or re.search(r"因为|所以|从而|因此|通过.{2,}实现|。", t)
-        ]
-        if cjk_total > 180:
-            errs.append(
-                f"[SVG:{svg_path.name}] Text-heavy mechanism SVG ({cjk_total} CJK chars > 180); "
-                f"move explanations to Markdown prose and keep short labels on visual objects"
-            )
-        if len(prose_hits) >= 3:
-            errs.append(
-                f"[SVG:{svg_path.name}] Too many prose-like sentences inside SVG ({len(prose_hits)} >= 3): "
-                f"{prose_hits[0][:36]!r}"
-            )
+    # Keep explanations in the prose: figures carry objects and short labels.
+    labels = [item[2].strip() for item in els if item[0] == "text" and item[2].strip()]
+    visible = sum(len(re.sub(r"\s", "", s)) for s in labels)
+    network = re.search(r"poster|network", svg_path.stem) is not None
+    limit = NETWORK_CHAR_LIMIT if network else FIGURE_CHAR_LIMIT
+    if visible > limit:
+        kind = "whole-network figure" if network else "mechanism SVG"
+        errs.append(f"[SVG:{svg_path.name}] Text-heavy {kind} ({visible} visible characters > {limit}); "
+                    "move explanations to the prose or split the figure")
+    prose_hits = [
+        s
+        for s in labels
+        if sum(1 for c in s if "\u4e00" <= c <= "\u9fff") > 22 or re.search(r"因为|所以|从而|因此|通过.{2,}实现|。", s)
+    ]
+    if len(prose_hits) > 1:  # one legend line is acceptable
+        errs.append(f"[SVG:{svg_path.name}] {len(prose_hits)} prose-like sentences inside SVG: {prose_hits[0][:36]!r}")
 
     return errs
 
@@ -405,7 +462,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--md", required=True, type=Path, help="Source Markdown file path.")
     parser.add_argument("--html", type=Path, help="Built HTML index.html path under site/.")
     parser.add_argument("--svg", action="append", default=[], type=Path, help="Extra SVG path(s) to audit directly.")
-    parser.add_argument("--require-poster", action="store_true", help="Require first article image to be an opening poster.")
+    parser.add_argument("--require-overview", action="store_true", help="Require an overview figure before the first section.")
+    parser.add_argument("--translation", action="store_true", help="Faithful translation: skip the writing-style warnings.")
     args = parser.parse_args(argv)
 
     errors: list[str] = []
@@ -413,7 +471,7 @@ def main(argv: list[str] | None = None) -> int:
 
     svg_set: list[Path] = list(args.svg)
     if args.html:
-        h_errs, h_svgs = audit_html(args.html, require_poster=args.require_poster)
+        h_errs, h_svgs = audit_html(args.html, require_overview=args.require_overview)
         errors.extend(h_errs)
         for p in h_svgs:
             if p not in svg_set:
@@ -425,6 +483,8 @@ def main(argv: list[str] | None = None) -> int:
 
     mode = "fontTools" if TTFont is not None else "stdlib-approx"
     print(f"Audited MD={args.md.name} | HTML={'yes' if args.html else 'no'} | SVGs={len(svg_set)} ({mode})")
+    for note in [] if args.translation else style_notes(args.md):
+        print("  WARN", note)
     if errors:
         print(f"FAIL ({len(errors)} issues):")
         for e in errors[:25]:
