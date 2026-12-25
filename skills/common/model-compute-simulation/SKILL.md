@@ -1,9 +1,9 @@
 ---
 name: model-compute-simulation
 description: >
-  构建 LLM 算子级计算模板并估算张量形状、每层/每算子 FLOPs 与 MFU（operator FLOPs / MFU / parallelism what-if / kernel-to-op MFU），内置 NVIDIA、AMD MI355X 与 RDNA 3/3.5（gfx1151 8060S、gfx1150 890M、gfx1103）硬件规格，并支持用 Torch Profiler trace 反核对。
-  适用场景：需要算子顺序、张量维度、理论 FLOPs、实测 MFU 或 TP/DP/EP 并行对比分析。
-  不适用场景：纯 trace 级 kernel 归因与 overlap/fusion 排查使用 llm-torch-profiler-analysis。
+  构建 LLM 算子级计算模板，估算张量形状、每层/每算子 FLOPs 与 MFU（operator FLOPs / MFU / parallelism what-if），内置 NVIDIA、AMD MI355X 与 RDNA（gfx1151、gfx1150、gfx1103）规格，可用 Torch Profiler trace 反核对。
+  适用场景：需要张量维度、理论 FLOPs、实测 MFU 或 TP/DP/EP 并行对比。
+  不适用场景：trace 级 kernel 归因与 overlap/fusion 排查用 llm-torch-profiler-analysis。
 ---
 
 # 模型算子 FLOPs 与 MFU 估算

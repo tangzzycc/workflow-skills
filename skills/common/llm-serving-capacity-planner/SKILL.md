@@ -1,9 +1,9 @@
 ---
 name: llm-serving-capacity-planner
 description: >
-  解析 vLLM / SGLang 服务启动日志，拆解权重、KV Cache 池、CUDA/HIP Graph 与框架显存占用并估算最大并发请求数（KV cache budget / mem-fraction / OOM triage / max concurrency），支持 NVIDIA、AMD MI300/MI355X 与 RDNA UMA（gfx1151 / gfx1150 / gfx1103）。
-  适用场景：启动服务后核对显存去向、对比 `--gpu-memory-utilization` / `--mem-fraction-static`、排查 OOM 或评估 LoRA/长上下文并发余量。
-  不适用场景：算子级 FLOPs/MFU 计算使用 model-compute-simulation；trace 耗时归因使用 llm-torch-profiler-analysis。
+  解析 vLLM / SGLang 启动日志，拆解权重、KV Cache、CUDA/HIP Graph 与框架显存占用，估算最大并发（KV cache budget / mem-fraction / OOM triage / max concurrency），支持 NVIDIA、AMD MI300/MI355X 与 RDNA UMA（gfx1151 等）。
+  适用场景：核对显存去向、调整 `--gpu-memory-utilization` / `--mem-fraction-static`、排查 OOM、评估并发余量。
+  不适用场景：FLOPs/MFU 用 model-compute-simulation；耗时归因用 llm-torch-profiler-analysis。
 ---
 
 # LLM 推理显存拆解与并发容量规划

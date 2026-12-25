@@ -1,9 +1,9 @@
 ---
 name: llm-torch-profiler-analysis
 description: >
-  分析已有 Torch Profiler Chrome trace（.json / .json.gz）或在线采集 vLLM、SGLang、TensorRT-LLM、TokenSpeed 服务的 profiling 数据，输出 kernel 源码归因表、overlap 机会表与 fusion 候选表（torch profiler analysis / kernel attribution / CUDA or HIP Graph gaps / stream contention）。
-  适用场景：定位 vLLM / ROCm / CUDA 推理 forward 瓶颈、算子碎片、图外退回或流竞争。
-  不适用场景：只需在 Perfetto 中给 trace 加 L0/L1 层号引导和压缩 GPU 轨道时使用 torch-profiler-layer-track；纯理论 FLOPs/MFU 建模使用 model-compute-simulation。
+  分析或在线采集 vLLM、SGLang、TensorRT-LLM、TokenSpeed 的 Torch Profiler Chrome trace（.json / .json.gz），输出 kernel 源码归因表、overlap 机会表与 fusion 候选表（kernel attribution / CUDA or HIP Graph gaps / stream contention）。
+  适用场景：定位推理 forward 瓶颈、算子碎片、图外退回或流竞争；检查 HIP Graph trace 是否丢内核。
+  不适用场景：只给 Perfetto 加层号与紧凑泳道用 torch-profiler-layer-track；理论 FLOPs/MFU 用 model-compute-simulation；单个 RDNA 内核用 rdna-kernel-analysis。
 ---
 
 # LLM Torch Profiler Trace 分析
@@ -44,7 +44,8 @@ python3 <skill-dir>/scripts/analyze_llm_torch_profile.py \
 - 本地跑 benchmark 采集 eager mapping trace 时，建议开启 `--no-cudagraphs --profile --profile-export-trace --profile-record-shapes`，确保逐个算子与形状可见；正式性能测量另跑开启 Graph 的 trace。
 - 通过 `vllm serve` 在线采集时配置：
   `--profiler-config '{"profiler":"torch","torch_profiler_dir":"/path/to/run","max_iterations":5,"ignore_frontend":true}'`
-- `torch_profiler_activities` 务必保留 `CPU` + `GPU`（仅 GPU 会丢失 Python 调用栈与 step 标注）；受限窗口优先用 `max_iterations`。多 API 进程共享引擎时会关闭原生 frontend profiling，直接取 worker rank 文件即可。
+- `torch_profiler_activities` 不设时采集 `CPU` + `CUDA`（ROCm 同名），保持默认即可（仅 `CUDA` 会丢失 Python 调用栈与 step 标注）；受限窗口优先用 `max_iterations`。多 API 进程共享引擎时会关闭原生 frontend profiling，直接取 worker rank 文件即可。
+- **ROCm 开图采集后先查完整性**：运行 `python3 <skill-dir>/scripts/check_graph_trace.py <trace>`。关闭调用栈采集会丢掉图内内核，多队列回放可能与 Profiler 死锁，处理方法见 [rocm-hip-graph.md](references/rocm-hip-graph.md)。
 - 在 AMD ROCm 环境下若工具链需要显式启用 HSA profiler 回调，确认 `HSA_TOOLS_DISABLE_REGISTER=0` 并核对对应 ROCm 版本。
 
 ### 其他框架（SGLang / TensorRT-LLM / TokenSpeed）
@@ -66,6 +67,7 @@ python3 <skill-dir>/scripts/analyze_llm_torch_profile.py \
 仅在当前任务需要时读取对应文档，避免一次性加载大文件占满上下文：
 
 - [heuristics.md](references/heuristics.md)：归因、重叠标签、数值契约与验证纪律（**必读原则**）。
+- [rocm-hip-graph.md](references/rocm-hip-graph.md)：ROCm 上采集与对比 HIP Graph trace 的坑，开图与关图对比时先读。
 - [source-map.md](references/source-map.md)：各框架 profiler 入口与 worker 源码路径索引。
 - [vllm-torch-compile-fusions.md](references/vllm-torch-compile-fusions.md)：vLLM `torch.compile` 融合 pass 注册、平台门控与源码模式。
 - [fuse-overlap-catalog.md](references/fuse-overlap-catalog.md) 与 [overlap-catalog.md](references/overlap-catalog.md)：历史融合与重叠先例速查表（体积较大，建议先 `grep` 关键词再局部阅读，引用前核实目标分支当前状态）。

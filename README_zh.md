@@ -5,7 +5,7 @@
 ![Python](https://img.shields.io/badge/Python-3.11%2B-3776ab?style=flat-square)
 ![Dependencies](https://img.shields.io/badge/Dependencies-stdlib%20only-2ea44f?style=flat-square)
 ![Compatible](https://img.shields.io/badge/Agents-Copilot%20CLI%20%7C%20Codex%20CLI-2f80ed?style=flat-square)
-![Skills](https://img.shields.io/badge/Skills-16-6f42c1?style=flat-square)
+![Skills](https://img.shields.io/badge/Skills-19-6f42c1?style=flat-square)
 
 面向 **GitHub Copilot CLI** 与 **OpenAI Codex CLI** 的自包含、分层式 AI Agent Skills 管理仓库。
 
@@ -25,17 +25,21 @@
 | --- | --- | --- | --- |
 | `common` | [model-architecture-diagram](skills/common/model-architecture-diagram/SKILL.md) | 检索公开模型原版架构参考、核对配置/源码，并联动 `sketch-svg` 绘制可编辑中文 SVG 架构图 | 全局 |
 | `common` | [model-compute-simulation](skills/common/model-compute-simulation/SKILL.md) | 构建算子级计算模板并估算张量形状、FLOPs 与 MFU（内置 NVIDIA、MI355X 与 RDNA `gfx1151`/`gfx1150`/`gfx1103` 规格），支持 Trace 反校验 | 全局 |
-| `common` | [llm-torch-profiler-analysis](skills/common/llm-torch-profiler-analysis/SKILL.md) | 分析 Torch Profiler Chrome trace，输出 Kernel 归因、Overlap 机会与 Fusion 候选三表 | 全局 |
+| `common` | [llm-torch-profiler-analysis](skills/common/llm-torch-profiler-analysis/SKILL.md) | 分析 Torch Profiler Chrome trace，输出 Kernel 归因、Overlap 机会与 Fusion 候选三表，并检查 HIP Graph trace 是否丢内核 | 全局 |
 | `common` | [torch-profiler-layer-track](skills/common/torch-profiler-layer-track/SKILL.md) | 为 Perfetto trace 添加已核验 0-based `L0/L1/...` 层号引导与 ≤10 条紧凑 GPU 显示轨道（不改动时间戳） | 全局 |
 | `common` | [llm-serving-capacity-planner](skills/common/llm-serving-capacity-planner/SKILL.md) | 解析 vLLM / SGLang 启动日志，拆解权重、KV Cache 与 Graph 显存占用并估算并发上限（含 ROCm UMA） | 全局 |
-| `common` | [perf-optimize-report](skills/common/perf-optimize-report/SKILL.md) | 将本轮会话的性能优化整理为“Motivation → 实现 → 实测收益 + 原理补课”中文教程与零依赖 SVG 性能图 | 全局 |
-| `writing` | [mkdocs-tech-note](skills/writing/mkdocs-tech-note/SKILL.md) | MkDocs Material 深度技术笔记写作：原理型与工程型两套写法、折叠框里的直观解释、渲染排错清单与构建后审计脚本 | 全局 + 笔记仓 |
+| `common` | [inference-perf-tuning](skills/common/inference-perf-tuning/SKILL.md) | 推理框架与算子库的通用调优流程：基线、下限与 Roofline、逐层采集、查配置、排候选、优化、消融，并找出 vLLM / vLLM-Omni / SGLang / llama.cpp / AITER 自带的技能来配合 | 全局 |
+| `common` | [perf-optimize-report](skills/common/perf-optimize-report/SKILL.md) | 把性能优化写成中文复盘教程：计算流、Roofline 与 MFU/MBU、泳道图、每项改动的原因与逐项累计收益，附零依赖 SVG 柱状图脚本 | 全局 |
+| `writing` | [mkdocs-tech-note](skills/writing/mkdocs-tech-note/SKILL.md) | MkDocs Material 深度技术笔记写作：原理型与工程型写法，算子、框架总览与特性对比的专门细则，附笔记审计、源码核对与页面检查脚本 | 全局 + 笔记仓 |
 | `writing` | [pr-deep-dive-note](skills/writing/pr-deep-dive-note/SKILL.md) | 拉取单个或关联 GitHub PR，系统撰写详解优化设计、核心源码修改与实测收益的中文深度技术笔记（联动 `sketch-svg` 与 `plot_perf.py`） | 全局 |
-| `writing` | [sketch-svg](skills/writing/sketch-svg/SKILL.md) | Excalidraw / Rough.js 手绘风格可编辑 SVG 技术图（内嵌 Comic Shanns + 霞鹜文楷），带绘图组件、一键构建检查脚本与 5 张样例 | 全局 |
+| `writing` | [sketch-svg](skills/writing/sketch-svg/SKILL.md) | Excalidraw / Rough.js 手绘风格可编辑 SVG 技术图（内嵌 Comic Shanns + 霞鹜文楷），带绘图组件、内核计算流布局、一键构建检查脚本与 6 张样例 | 全局 |
 | `writing` | [mkdocs-admonitions](skills/writing/mkdocs-admonitions/SKILL.md) | MkDocs Material 原生提示框（`!!!`）与折叠块（`???`）排版规范及 HTML 渲染核查 | 笔记仓（`profiles/notes.toml`） |
-| `vllm` | [vllm-feature-tutorial](skills/vllm/vllm-feature-tutorial/SKILL.md) | 基于本地 vLLM 源码为特性与子系统生成中文深度代码走读教程（支持联动 `sketch-svg`） | 全局 |
+| `writing` | [mkdocs-callchain](skills/writing/mkdocs-callchain/SKILL.md) | 维护笔记站的交互式调用链、框架计算流与单算子计算流页面：选形式、标准流程、内容模式与验收清单 | 笔记仓（`profiles/notes.toml`） |
+| `writing` | [mkdocs-model-structure](skills/writing/mkdocs-model-structure/SKILL.md) | 把手绘整网架构图做成能点的模型结构图：部件与模块两级讲解、参数量与计算量核算、常见模块写法，附整站点击验收脚本 | 笔记仓（`profiles/notes.toml`） |
+| `vllm` | [vllm-feature-tutorial](skills/vllm/vllm-feature-tutorial/SKILL.md) | 为 vLLM 整体、特性或子系统写中文源码教程：跟着一个真实请求走完执行链路，含特性开关对比与实测要求 | 全局 |
 | `vllm` | [vllm-model-tutorial](skills/vllm/vllm-model-tutorial/SKILL.md) | 聚焦模型结构、创新机制与张量数据流，结合本地 vLLM 源码与 `sketch-svg` 可编辑 SVG 配图撰写适合人类阅读的中文深度教程 | 全局 |
 | `vllm` | [vllm-pr-desc-generator](skills/vllm/vllm-pr-desc-generator/SKILL.md) | 根据本地 Git diff 或 GitHub PR，按 vLLM 最新模板生成精简终态英文 PR 标题与描述 | 全局 |
+| `rocm-rdna` | [rdna-kernel-analysis](skills/rocm-rdna/rdna-kernel-analysis/SKILL.md) | 分析与调优 RDNA 上的 Triton / HIP / AITER 内核：实测硬件上限、Roofline 与 MFU/MBU、ATT 泳道、ISA 比较与单变量实验 | 全局 |
 | `fastflowlm` | [xdna2-kernel-design](skills/fastflowlm/xdna2-kernel-design/SKILL.md) | 通用 AMD XDNA 2 (AIE2P) 空间数据流算子设计与优化（`mlir-aie` / IRON / `FLM_Xclbin`），内置 L1/L2/三级 Roofline/TOPS 预算脚本 | 全局 |
 | `fastflowlm` | [flm-devkit-workflow](skills/fastflowlm/flm-devkit-workflow/SKILL.md) | 通用 `FastFlowLM` / `flm-dev-kit` 构建、静默契约预检脚本（`-Wl,-Bsymbolic-functions`、RTP 锁、ABI、XRT BO）与上游 CI Swap Commit PR 交付 | 全局 |
 | `fastflowlm` | [flm-npu-debugging-and-profiling](skills/fastflowlm/flm-npu-debugging-and-profiling/SKILL.md) | 通用 XDNA 2 NPU 与 FastFlowLM 运行期挂死（ERT != 4）、乱码、DPM 限频与 Decode 带宽利用率排障剖析 | 全局 |

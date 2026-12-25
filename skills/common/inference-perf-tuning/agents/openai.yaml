@@ -1,0 +1,4 @@
+interface:
+  display_name: "推理性能调优流程"
+  short_description: "从基线、Roofline、采集到优化与消融的通用调优流程，适用于各推理框架与算子库"
+  default_prompt: "使用 $inference-perf-tuning 找出这个模型或算子的瓶颈，优化并做消融实验。"

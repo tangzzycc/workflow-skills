@@ -63,6 +63,8 @@ python3 <skill-dir>/scripts/build_figures.py figures/demo.cjs --out assets/<领�
 | `dim(a, b, at, label, {side})`、`zoom(...)` | 尺寸标注、局部放大引线 |
 | `wave(...)`、`image(...)`、`legend(x, y, items)` | 波形、小图、图例 |
 
+算子笔记的计算流图直接用 [kernel_flow.cjs](../scripts/kernel_flow.cjs) 的 `flow(k, spec)`：只需给出切分画法和读、算、写三段步骤，布局由它完成。参数说明在文件开头，用法见样例 `kernel-flow`。一个系列里的同类图共用同一个布局函数，读者看过一张就会看其他的。
+
 组件不够时，在自己的模块里写局部函数，用 `k.shape(k.generator.polygon(...))`、`k.polyline`、`k.ellipse` 组合。
 
 ## 底层接口

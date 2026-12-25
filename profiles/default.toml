@@ -11,7 +11,7 @@ description = "全局默认技能集：本仓库全部自包含中文技能（�
 layers = ["common", "writing", "vllm", "rocm-rdna", "fastflowlm"]
 
 # 仅适合挂在单一项目内的技能从全局排除（避免噪音与上下文占用）
-exclude = ["mkdocs-admonitions"]
+exclude = ["mkdocs-admonitions", "mkdocs-callchain", "mkdocs-model-structure"]
 
 # 如需按路径显式追加个别本地技能，使用 "<layer>/<skill-name>" 形式
 include = []

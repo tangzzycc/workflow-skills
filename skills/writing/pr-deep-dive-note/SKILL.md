@@ -1,9 +1,9 @@
 ---
 name: pr-deep-dive-note
 description: >
-  将单个或一组关联 GitHub PR（如 vLLM、ROCm、FastFlowLM）整理为深度中文技术笔记（PR deep-dive note），系统剖析优化背景与设计演进、核心源码修改与执行链路、实测收益与复现验证，并联动 sketch-svg 绘可编辑 SVG（禁用 Mermaid）。
-  适用场景：要求基于 PR 链接/编号或分支改动撰写 PR 解析笔记。
-  不适用场景：写上游英文 PR 描述用 vllm-pr-desc-generator；复盘当前会话刚做的优化用 perf-optimize-report；非 PR 的模型架构/通用原理笔记用 mkdocs-tech-note。
+  把单个或一组关联 GitHub PR（如 vLLM、AITER、FastFlowLM）写成中文深度笔记（PR deep-dive note）：背景与设计演进、源码修改与执行链路、实测收益，配 sketch-svg 可编辑图。
+  适用场景：基于 PR 链接、编号或分支改动写解析笔记。
+  不适用场景：上游英文 PR 描述用 vllm-pr-desc-generator；复盘自己的调优用 perf-optimize-report；非 PR 笔记用 mkdocs-tech-note。
 ---
 
 # PR 深度解析笔记生成
@@ -54,7 +54,13 @@ python3 <skill-dir>/scripts/fetch_pr_note_data.py \
    - 贴精简但自洽的关键代码/diff 片段，标注确切公开文件路径与符号名，讲清 **Before vs After 状态变化、关键不变量（如张量地址稳定、锁序、同步栅栏）与防御细节**，绝不逐行翻译代码。
 4. **PR 收益与归因解读（Impact & Evidence）**：
    - **严格区分实测与未测**：只写 PR 描述、评论区或用户本人实测中可核验的数字，补全硬件型号/架构、模型、精度、batch/seq/并发、基线口径与来源；缺失指标明确写“PR 未提供该项实测”，**绝不脑补数字**。
+   - **PR 里的解释是待验证的假设**：能用源码、指令差异或单变量实验验证的就验证，不能的写明是作者的说法。发现与实测不符时，正文按实测写，语气中性，差异告诉用户，不自行在 GitHub 上发表评论。
+   - **复测有度**：只复测支撑结论的几组，不把 PR 的全部表格重跑一遍。
    - 结合第 1 节瓶颈分析做闭环归因（解释为什么快了这么多、哪些负载吃满红利、哪些场景收益有限）。
+
+### 算子与内核 PR
+
+PR 改的是 GPU 或 NPU 内核时，不用上面的四段骨架，改按[算子笔记](../mkdocs-tech-note/references/kernel-notes.md)的顺序：先讲算法和 kernel 的计算流，再数字节、画 Roofline、看泳道图、逐个参数验证，最后讲 PR 代码。需要实测时用 [rdna-kernel-analysis](../../rocm-rdna/rdna-kernel-analysis/SKILL.md)。读者要学会的是怎样分析一个算子，PR 是例子。
 
 ## 3. 配图与排版规范（严禁 Mermaid）
 

@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import io
+import json
 import os
 import subprocess
 import sys
@@ -39,6 +40,17 @@ def _write_skill(
     skill_dir.mkdir(parents=True, exist_ok=True)
     fm = f"---\nname: {name}\ndescription: >\n  {description}\n{extra_frontmatter}---\n\n{body}"
     (skill_dir / "SKILL.md").write_text(fm, encoding="utf-8")
+
+
+def load_script(relative: str):
+    import importlib.util
+
+    path = skill_lib.REPO_ROOT / relative
+    spec = importlib.util.spec_from_file_location(path.stem, path)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
 
 
 class TestFrontmatterParsing(unittest.TestCase):
@@ -343,7 +355,7 @@ class TestSketchSvgFontDiscovery(unittest.TestCase):
 
         examples_dir = skill_lib.REPO_ROOT / "skills/writing/sketch-svg/assets/examples"
         svgs = sorted(examples_dir.glob("*.svg"))
-        self.assertEqual(len(svgs), 5)
+        self.assertEqual(len(svgs), 6)
         for svg in svgs:
             raw = svg.read_text(encoding="utf-8")
             tree = ET.fromstring(raw)
@@ -404,6 +416,39 @@ class TestSketchSvgFontDiscovery(unittest.TestCase):
             self.assertIn("hype words", notes)
             self.assertIn("exclamation marks", notes)
             self.assertEqual(mod.style_notes(good_md), ["1 numbered headings, e.g. ## 1. Clean Heading"])
+
+            code = tmp / "code.md"
+            code.write_text("正文讲瓦片。\n\n```python\n" + "x = 1\n" * 26 + "```\n\n```text\n" + "y\n" * 40 + "```\n", encoding="utf-8")
+            notes = "\n".join(mod.style_notes(code))
+            self.assertIn("literally translated terms: 瓦片", notes)
+            self.assertIn("1 code blocks over 25 lines", notes)
+
+    def test_check_sources_finds_bad_links_and_altered_excerpts(self) -> None:
+        mod = load_script("skills/writing/mkdocs-tech-note/scripts/check_sources.py")
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td) / "repo"
+            repo.mkdir()
+            git = ["git", "-C", str(repo), "-c", "user.name=t", "-c", "user.email=t@t"]
+            (repo / "a.py").write_text("def f(\n    x: int,\n):\n    y = x + 1\n    return y * 2\n", encoding="utf-8")
+            for cmd in (["init", "-q"], ["add", "."], ["commit", "-q", "-m", "x"]):
+                subprocess.run(git + cmd, check=True)
+            sha = subprocess.run(git + ["rev-parse", "HEAD"], check=True, capture_output=True, text=True).stdout.strip()
+            url = f"https://github.com/o/r/blob/{sha}/"
+            note = Path(td) / "note.md"
+
+            def check(text: str):
+                note.write_text(text, encoding="utf-8")
+                return mod.check_note(note, mod.Sources({"o/r": str(repo)}, Path(td)))
+
+            good = f"## A\n[f]({url}a.py#L1-L5)\n\n```python\ndef f(x: int,):\n    # ...\n    y = x + 1  # 加一\n    return y * 2\n```\n"
+            self.assertEqual(check(good), ([], [], 1, 1))
+            _, warnings, _, excerpts = check(good.replace("y * 2", "y * 3"))
+            self.assertEqual((len(warnings), excerpts), (1, 1))
+            self.assertIn("return y * 3", warnings[0])
+            errors = "\n".join(check(f"[a]({url}a.py#L4-L99) [b]({url}gone.py) [c](https://github.com/o/r/blob/main/a.py)\n")[0])
+            self.assertIn("outside the file", errors)
+            self.assertIn("no readable file gone.py", errors)
+            self.assertIn("is not pinned", errors)
 
 
 class TestCommonSkillTools(unittest.TestCase):
@@ -470,6 +515,71 @@ class TestCommonSkillTools(unittest.TestCase):
             raw = svg_path.read_text(encoding="utf-8")
             ET.fromstring(raw)
             self.assertIn("+25.0%", raw)
+
+    def test_perf_budget_finds_the_limit_and_ranks_by_possible_saving(self) -> None:
+        mod = load_script("skills/common/inference-perf-tuning/scripts/perf_budget.py")
+        result = mod.analyse({"bandwidth_gb_s": 200, "tflops": 50, "step_ms": 20, "segments": [
+            {"name": "decode", "gb": 2.0, "gflop": 10, "ms": 11.0}, {"name": "lora", "gb": 0.1, "gflop": 0.1, "ms": 5.0},
+            {"name": "prefill", "gb": 0.1, "gflop": 100, "ms": 2.5}]})
+        rows = {r["name"]: r for r in result["rows"]}
+        self.assertEqual([r["name"] for r in result["rows"]], ["lora", "decode", "prefill"])
+        self.assertEqual((rows["decode"]["bound"], rows["prefill"]["bound"]), ("带宽", "算力"))
+        self.assertAlmostEqual(rows["decode"]["mbu"], 10 / 11)
+        self.assertAlmostEqual(rows["prefill"]["mfu"], 0.8)
+        self.assertAlmostEqual(result["floor_ms"], 12.5)
+        self.assertAlmostEqual(result["other_ms"], 1.5)
+        mod.render(mod.analyse({"bandwidth_gb_s": 200, "tflops": 50, "segments": [{"name": "x", "gb": 1}]}))
+
+    def test_ablation_alternates_order_and_separates_gain_from_noise(self) -> None:
+        mod = load_script("skills/common/inference-perf-tuning/scripts/ablation.py")
+        echo = "echo starting; echo '{\"ms\": '$MS', \"ctl\": 5}'"
+        plan = {"metric": "ms", "control": "ctl", "rounds": 2, "variants": [
+            {"name": "base", "cmd": echo, "env": {"MS": 100}}, {"name": "+A", "cmd": echo, "env": {"MS": 90}},
+            {"name": "bad", "cmd": "exit 3"}]}
+        with tempfile.TemporaryDirectory() as td, redirect_stderr(io.StringIO()):
+            out = Path(td) / "runs.jsonl"
+            self.assertEqual(mod.run(plan, out), 2)
+            records = [json.loads(x) for x in out.read_text(encoding="utf-8").splitlines()]
+        self.assertEqual([r["name"] for r in records], ["base", "+A", "bad", "bad", "+A", "base"])
+        text = mod.report(plan, records)
+        self.assertRegex(text, r"\| \+A .*-10\.0% .*变好")
+        self.assertIn("失败：第 1 轮 bad", text)
+
+        noisy = [{"round": i, "name": n, "metrics": {"ms": v, "ctl": c}} for i, (n, v, c) in enumerate(
+            [("base", 100, 5), ("+A", 99, 5), ("base", 97, 5), ("+A", 98, 6)])]
+        text = mod.report(plan, noisy)
+        self.assertIn("在波动范围内", text)
+        self.assertIn("对照漂移：第 4 轮 +A", text)
+
+    def test_find_framework_skills_filters_by_first_sentence(self) -> None:
+        mod = load_script("skills/common/inference-perf-tuning/scripts/find_framework_skills.py")
+        with tempfile.TemporaryDirectory() as td:
+            repo = Path(td)
+            for path, desc in ((".agents/skills/micro", '"Time a GPU kernel. Use when slow."'),
+                               ("pkg/.claude/skills/docs", ">\n  Write docs.\n  Not for kernels.")):
+                (repo / path).mkdir(parents=True)
+                name = path.split("/")[-1]
+                (repo / path / "SKILL.md").write_text(f"---\nname: {name}\ndescription: {desc}\n---\nBody\n", encoding="utf-8")
+            self.assertEqual(mod.skills(repo, None)[1][2], "Write docs. Not for kernels.")
+            shown = io.StringIO()
+            with redirect_stdout(shown):
+                self.assertEqual(mod.main([str(repo)]), 0)
+            self.assertIn("1 of 2 skills", shown.getvalue())
+            self.assertIn(".agents/skills/micro/SKILL.md", shown.getvalue())
+
+    def test_check_graph_trace_detects_lost_kernels(self) -> None:
+        mod = load_script("skills/common/llm-torch-profiler-analysis/scripts/check_graph_trace.py")
+        self.assertEqual(mod.complete_replays([144, 1240, 144, 1240, 1239]), 5)  # two graphs, both intact
+        self.assertEqual(mod.complete_replays([0] * 44 + [8, 513, 944]), 0)
+        self.assertEqual(mod.complete_replays([900] * 9 + [450]), 9)
+
+    def test_isa_stats_ignores_comments_and_reads_metadata(self) -> None:
+        mod = load_script("skills/rocm-rdna/rdna-kernel-analysis/scripts/kernel_probe.py")
+        body = "f:\n  s_load_b64 s[0:1], s[2:3]{}\n  buffer_load_b128 v[0:3]\n.Lfunc_end0:\n; Occupancy: 5\n.vgpr_count: 288\n.vgpr_spill_count: 0\n"
+        a, b = mod.isa_stats(body.format("")), mod.isa_stats(body.format("  ; note"))
+        self.assertEqual(a, b)
+        self.assertEqual((a["instructions"], a["vgpr"], a["waves_per_simd"], a["vgpr_spill"]), (2, 288, 5, 0))
+        self.assertEqual(a["ops"], {"buffer_load_b128": 1})
 
     def test_capacity_planner_vllm_rdna_uma_log(self) -> None:
         import json

@@ -1,9 +1,9 @@
 ---
 name: vllm-pr-desc-generator
 description: >
-  根据本地 Git Diff 或 GitHub PR 链接/编号，按 vLLM 最新官方模板（Overview / Claims / Validation / Details + Checklist）生成精简、终态结论式的英文 PR 标题与描述（vLLM PR title & description generator）。
-  适用场景：准备提 vLLM / ROCm-vLLM PR、更新已有 PR 描述，或代码修改/rebase 后同步刷新 PR 说明。
-  不适用场景：做深入的技术解读报告或学习他人 PR 时使用 PR summary/review 技能；写给自己的长篇优化教程使用 perf-optimize-report。
+  根据本地 Git diff 或 GitHub PR，按 vLLM 官方模板（Overview / Claims / Validation / Details + Checklist）生成精简的英文 PR 标题与描述（vLLM PR title & description generator）。
+  适用场景：准备提 vLLM / ROCm-vLLM PR，或代码修改、rebase 后更新已有描述。
+  不适用场景：深入解读他人 PR 用 pr-deep-dive-note；写优化教程用 perf-optimize-report。
 ---
 
 # vLLM PR 描述生成器

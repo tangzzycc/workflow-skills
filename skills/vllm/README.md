@@ -8,6 +8,6 @@
 
 | 技能 | 用途 | 挂载范围 |
 | --- | --- | --- |
-| [vllm-feature-tutorial](vllm-feature-tutorial/SKILL.md) | 基于本地 vLLM 源码为特性/子系统生成系统化中文代码走读教程（支持联动 `sketch-svg`） | 全局（`profiles/default.toml`） |
+| [vllm-feature-tutorial](vllm-feature-tutorial/SKILL.md) | 为 vLLM 整体、特性或子系统写中文源码教程：跟着一个真实请求走完执行链路，含特性开关对比与实测要求 | 全局（`profiles/default.toml`） |
 | [vllm-model-tutorial](vllm-model-tutorial/SKILL.md) | 聚焦模型结构、层排布与张量数据流，结合本地 vLLM 源码与 `model-architecture-diagram` / `sketch-svg` 撰写适合阅读的中文教程（禁用 Mermaid） | 全局（`profiles/default.toml`） |
 | [vllm-pr-desc-generator](vllm-pr-desc-generator/SKILL.md) | 根据本地 Git diff 或 GitHub PR，按 vLLM 最新模板生成精简、终态结论式的英文 PR 标题与描述 | 全局（`profiles/default.toml`） |

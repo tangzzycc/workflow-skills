@@ -95,11 +95,11 @@
   },
   "gfx1151": {
     "display_name": "AMD Radeon 8060S (Strix Halo / RDNA 3.5)",
-    "bf16_tflops": 43.0,
+    "bf16_tflops": 55.0,
     "fp8_tflops": null,
-    "memory_bw_tb_s": 0.247,
+    "memory_bw_tb_s": 0.244,
     "hbm_gb": null,
-    "source": "RDNA 3.5 gfx1151 roofline hardware profile (WMMA FP16/BF16 peak, 230 GiB/s LPDDR5X read BW, 32 MiB MALL)",
+    "source": "Measured on a Radeon 8060S with rdna-kernel-analysis/scripts/measure_ceilings.py (WMMA FP16 54.7, BF16 55.2 TFLOP/s with register operands; DRAM read 244 GB/s; 32 MiB MALL)",
     "notes": "Unified LPDDR5X memory (capacity depends on host RAM). RDNA 3.5 has no native FP8 WMMA."
   },
   "gfx1150": {

@@ -1,9 +1,9 @@
 ---
 name: xdna2-kernel-design
 description: >
-  设计、评审与优化 AMD XDNA 2 (AIE2P) NPU 空间数据流算子（mlir-aie / IRON / FLM_Xclbin），涵盖三级 Roofline 瓶颈预判、6×8 空间映射、63 KiB L1 与 512 KiB MemTile 资源预算、3D/4D DMA 重排、6-bit 硬件锁与 BFP16/Q4 微核调优。
-  适用场景：编写、修改或重构 NPU 算子（GEMM、Attention、Conv、RMSNorm、RoPE、SSM、融合核等）及进行片上内存/带宽建模。
-  不适用场景：纯构建/CI/PR 门禁走 flm-devkit-workflow；运行期挂死/乱码/限频排障走 flm-npu-debugging-and-profiling；GPU 算子不适用。
+  设计、评审与优化 AMD XDNA 2 (AIE2P) NPU 空间数据流算子（mlir-aie / IRON / FLM_Xclbin）：三级 Roofline、6×8 空间映射、63 KiB L1 与 512 KiB MemTile 预算、3D/4D DMA、6-bit 硬件锁、BFP16/Q4 微核。
+  适用场景：编写、修改或重构 NPU 算子（GEMM、Attention、Conv、RMSNorm、RoPE、SSM 等）及片上内存/带宽建模。
+  不适用场景：构建与 PR 用 flm-devkit-workflow；运行期排障用 flm-npu-debugging-and-profiling；GPU 算子不适用。
 ---
 
 # XDNA 2 (AIE2P) 空间数据流算子设计与建模

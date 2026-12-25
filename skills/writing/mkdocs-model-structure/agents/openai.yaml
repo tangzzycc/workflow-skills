@@ -1,0 +1,3 @@
+interface:
+  display_name: "MkDocs Model Structure"
+  short_description: "把笔记里的手绘整网架构图做成能点的模型结构图：形状、参数量、计算量"

@@ -2,7 +2,7 @@
 
 ## 样例
 
-五张样例用来参考构图、留白和文字密度。前四张的源码在 [figures.cjs](../assets/examples/figures.cjs)，可以直接改成自己的图。
+六张样例用来参考构图、留白和文字密度。除矩阵分块外，源码都在 [figures.cjs](../assets/examples/figures.cjs)，可以直接改成自己的图。
 
 | 图型 | 样例 | 可见字符 | 看什么 |
 | --- | --- | --- | --- |
@@ -10,6 +10,7 @@
 | 系统分层 | [system-architecture.svg](../assets/examples/system-architecture.svg) | 190 | 进程边界用虚线框，文件、队列、缓冲、阵列各有形状 |
 | 时序与前后对照 | [lock-order-timeline.svg](../assets/examples/lock-order-timeline.svg) | 80 | 正确与错误两种次序上下对齐，错误结果用红色 |
 | 内存与位布局 | [memory-layout.svg](../assets/examples/memory-layout.svg) | 181 | 上半按同一比例比大小，下半放大字段并标偏移 |
+| 一次内核调用 | [kernel-flow.svg](../assets/examples/kernel-flow.svg) | 147 | 左边画任务怎样切，右边画一个 Program 从读到写；红读、蓝算、绿写 |
 | 矩阵分块 | [matrix-tiling-math.svg](../assets/examples/matrix-tiling-math.svg) | 128 | 逻辑范围用虚线，紧凑上下标 |
 
 ## 用什么画什么

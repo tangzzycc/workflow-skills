@@ -1,9 +1,9 @@
 ---
 name: vllm-model-tutorial
 description: >
-  为 vLLM 中支持的特定模型编写聚焦模型结构、适合人类连续阅读的中文深度教程（vLLM model architecture & implementation tutorial），重点讲透架构设计动机、层排布、核心模块（GQA/MLA/SWA/MoE/Linear Attention/KV 共享/ViT）与张量数据流，并精炼落点到 vLLM 本地源码实现；配图统一使用 model-architecture-diagram 与 sketch-svg 生成可编辑 SVG，禁用 Mermaid。
-  适用场景：用户想系统理解某个模型家族的架构设计与 vLLM 关键落点（如 Gemma 4、Qwen3/3.5/3-VL、DeepSeek-V3/V4、Llama 4、LFM、MiniCPM-V）。
-  不适用场景：只要模型架构图直接用 model-architecture-diagram；研究 vLLM 引擎通用子系统（非特定模型）使用 vllm-feature-tutorial。
+  为 vLLM 支持的特定模型写以结构为主的中文教程（vLLM model architecture & implementation tutorial）：设计动机、层排布、核心模块（GQA/MLA/SWA/MoE/Linear Attention/KV 共享/ViT）与张量数据流，并落到 vLLM 源码。
+  适用场景：系统理解某个模型家族的架构与 vLLM 实现（如 Gemma 4、Qwen3/3.5/4、DeepSeek-V3/V4、LFM、MiniCPM-V）。
+  不适用场景：只要架构图用 model-architecture-diagram；vLLM 通用子系统或总览用 vllm-feature-tutorial。
 ---
 
 # vLLM 模型结构深度教程
@@ -44,6 +44,6 @@ description: >
 - [ ] 全文**零 Mermaid**，所有架构/机制图均由 `model-architecture-diagram` / `sketch-svg` 生成可编辑 SVG 且链接可用
 - [ ] 全文重心在**模型结构与数据流直觉**，章节因模型而异、段落连贯自然，无机械套模板废话
 - [ ] 超参、层排布、张量形状与公式全部经 `config.json` / 本地源码核实并闭合
-- [ ] 导语或参考中写明模型版本与 vLLM commit，源码链接固定到该 commit
+- [ ] 导语或参考中写明模型版本与 vLLM commit，源码链接固定到该 commit，`check_sources.py` 核对通过
 - [ ] 正文跳过折叠框仍完整，难点有 `??? tip "直观理解：……"`
 

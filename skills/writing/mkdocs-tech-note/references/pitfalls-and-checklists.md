@@ -33,6 +33,10 @@
 - **主题可能给图片限宽**：没有 `width` 属性的图常被默认样式缩小，页面里的 `<img>` 写明宽高。
 - **线上的字**：先铺一块底色再写字，箭头止于对象边缘。
 
+- **网页字体也按内容裁剪**：站点若用脚本收集用字，新加的 JS、YAML 数据要进入收集范围，否则个别字会回退成系统字体，同一句里粗细不一。
+- **中文不要放进等宽字体**：等宽字体通常没有中文字形。界面里只有代码标识符用等宽字体。
+- **字号用整数像素**：`13.5px` 这类字号在普通屏上笔画发灰。
+
 字数、字号和画法见 [sketch-svg](../../sketch-svg/SKILL.md)。
 
 ## 4. 站点工程与事实严谨性红线
@@ -42,5 +46,5 @@
   - 区分 **Any-to-Text（视听理解、仅文本输出，如 Gemma 3n / Gemma 4-E4B）** 与 **Any-to-Any（原生语音输出双向全模态，如 Qwen3-Omni / LFM3-Omni）**，以及 **扩散生成 DiT（如 MiniMax-H3）**；
   - 区分独立 GPU（HBM/DRAM）与统一内存 APU（UMA，如 Strix Halo `gfx1151`），不把跨架构实测结论直接套用；
   - 区分论文原版算法、上游主干实现与未合入 PR 特性。
-- **构建通过 ≠ 无断链**：许多 MkDocs 站点配置了 `not_found: ignore`，严格构建后仍须运行 `scripts/audit_note.py` 逐一核实所有相对图片、站内跳转链接与锚点真实存在。
+- **构建通过 ≠ 无断链**：许多 MkDocs 站点配置了 `not_found: ignore`，严格构建后仍须运行 `scripts/audit_note.py` 核实相对图片和站内链接，运行 `scripts/check_sources.py` 核实源码链接和行号。
 - **`mkdocs serve` 会缓存 hook**：修改 `hooks` 里的 Python 文件后要重启预览；模板、CSS 和 Markdown 会自动刷新。CSS 有版本号参数时记得递增。

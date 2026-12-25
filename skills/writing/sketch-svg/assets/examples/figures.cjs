@@ -3,6 +3,7 @@
 //   python3 scripts/build_figures.py assets/examples/figures.cjs --out assets/examples
 // A module elsewhere does not need this require: draw(k, {C, INK, MUTE, LINE}) receives the palette.
 const {C, INK} = require('../../scripts/kit.cjs');
+const {flow} = require('../../scripts/kernel_flow.cjs');
 
 const AXIS = {stroke: '#9aa4ad', strokeWidth: 0.9, roughness: 0.2, disableMultiStroke: true};
 
@@ -184,6 +185,27 @@ module.exports = {
       const marks = (y, list) => list.forEach(b => k.note(x + b * s, y, String(b), {size: 12}));
       marks(y0 - 6, [0, 32, 104, 232]); marks(y0 + 58, [0, 32, 104, 200]); marks(y0 + 122, [0, 96, 192]);
       k.legend(x, y0 + 210, [['full', 'RoPE 维，4 bit'], ['lin', '3 bit 码'], ['ffn', 'V'], ['pos', '缩放系数']]); k.hatch(x + 392, y0 + 199, 15, 13); k.note(x + 413, y0 + 210, '对齐填充', {anchor: 'start'});
+    },
+  },
+
+  'kernel-flow': {
+    h: 456, seed: 8560,
+    title: '一次 GDN Decode 调用的计算流',
+    desc: '以 4 个序列、每条 32 列为例。左侧：每个头的 128×128 状态沿 V 方向切成 4 条，4 个序列乘 32 个头乘 4 条得到 512 个 Program。右侧：一个 Program 先读自己那条状态，循环内读 q、k、v，依次衰减、检索、更新并写输出，循环结束后写回状态。',
+    draw(k) {
+      flow(k, {
+        title: '512 个 Program，各管一条状态',
+        cut(q) {
+          for (let d = 2; d > 0; d--) q.box(74 + d * 12, 124 - d * 12, 136, 136, '', {tone: 'full'});
+          q.cells(74, 124, 4, 34, 136, {color: i => i === 1 ? 'full' : 'full-'});
+          q.dim(124, 260, 66, 'K', {side: 'l'}); q.dim(74, 210, 270, 'V = 128，切 4 条'); q.note(155, 322, '每个头一张 H');
+          return [142, 200];
+        },
+        count: ['4 序列 × 32 头 × 4 条', '= 512 个'],
+        before: [['r', '读状态 H', '128 × 32']],
+        loop: ['循环 T 步，Decode 只有 1 步', [['r', '读 q k v', 'g β'], ['c', '衰减 H', '128 × 32'], ['c', '检索 δ', '32'], ['c', '更新 H', '128 × 32'], ['w', '读出 o', '32']]],
+        after: [['w', '写回 H', '128 × 32']],
+      });
     },
   },
 };

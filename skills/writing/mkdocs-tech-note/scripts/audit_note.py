@@ -47,6 +47,9 @@ RAW_SVG_MATH_RE = re.compile(
 FIGURE_CHAR_LIMIT = 190
 NETWORK_CHAR_LIMIT = 400
 MAX_FIGURE_HEIGHT = 900
+TRANSLATED_RE = re.compile(r"瓦片|波前|着色器引擎|预填充|工作组")
+CODE_LANGS = {"python", "py", "cpp", "c++", "c", "cuda", "hip", "asm", "rust", "js", "ts"}
+MAX_CODE_LINES = 25
 HYPE_RE = re.compile(r"彻底|极致|完美|碾压|暴降|暴涨|绝技|黄金比例|第一性原理|颠覆|神器|杀手锏|一网打尽|丝滑")
 
 
@@ -124,11 +127,19 @@ def style_notes(md_path: Path) -> list[str]:
     numbered: list[str] = []
     in_fence = in_math = False
     opening_seen = False
+    code_len, long_code = -1, 0
     for line in body.splitlines():
         s = line.strip()
         if s.startswith(("```", "~~~")):
             in_fence = not in_fence
+            if in_fence:
+                lang = re.match(r"[`~]+\s*\{?\.?([\w+-]*)", s)
+                code_len = 0 if lang and lang.group(1).lower() in CODE_LANGS else -1
+            else:
+                long_code += code_len > MAX_CODE_LINES
             continue
+        if in_fence and code_len >= 0:
+            code_len += 1
         if s.startswith("$$"):
             in_math = in_math != (s.count("$$") == 1)
             continue
@@ -148,7 +159,10 @@ def style_notes(md_path: Path) -> list[str]:
         notes.append(f"{len(numbered)} numbered headings, e.g. {numbered[0][:40]}")
     text = "\n".join(prose)
     plain = re.sub(r"`[^`]*`|\$[^$]*\$|\]\([^)]*\)", "", text)
-    for label, hits in (("hype words", HYPE_RE.findall(plain)), ("exclamation marks", re.findall("！", plain))):
+    if long_code:
+        notes.append(f"{long_code} code blocks over {MAX_CODE_LINES} lines, split them and explain each part")
+    for label, hits in (("hype words", HYPE_RE.findall(plain)), ("literally translated terms", TRANSLATED_RE.findall(plain)),
+                        ("exclamation marks", re.findall("！", plain))):
         if hits:
             notes.append(f"{len(hits)} {label}: {'、'.join(sorted(set(hits)))}")
     bold = len(re.findall(r"\*\*[^*\n]+\*\*", text))

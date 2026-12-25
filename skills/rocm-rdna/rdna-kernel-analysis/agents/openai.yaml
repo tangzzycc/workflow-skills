@@ -1,0 +1,3 @@
+interface:
+  display_name: "RDNA Kernel Analysis"
+  short_description: "测上限、采 ATT、做单变量实验，分析与调优 RDNA GPU 内核"

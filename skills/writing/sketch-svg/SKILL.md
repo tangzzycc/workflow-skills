@@ -1,9 +1,9 @@
 ---
 name: sketch-svg
 description: >
-  绘制、重画或调整可编辑 SVG 技术图（Excalidraw / Rough.js 手绘风格），统一 Comic Shanns 英文与数字、霞鹜文楷（LXGW WenKai）中文、固定颜色语义、紧凑数学上下标，并带绘图组件与构建检查脚本。
-  适用场景：技术笔记、白皮书、课程讲义与方案文档中的系统架构图、数据流图、矩阵分块、内存/寄存器映射、前后优化对比与流水线状态机示意图（SVG architecture / dataflow / tiling / timeline diagram）。
-  不适用场景：真实 Profiling / NCU / rocprofv3 / Chrome trace 截图应保留原图不要重画；需要位图生成时另用宿主图片生成能力。
+  绘制、重画或调整可编辑 SVG 技术图（Excalidraw / Rough.js 手绘风格，Comic Shanns + 霞鹜文楷字体，固定颜色语义），带绘图组件与构建检查脚本。
+  适用场景：技术文档中的架构图、数据流图、矩阵分块、内存/寄存器映射、前后对比与时间线（SVG architecture / dataflow / tiling / timeline diagram）。
+  不适用场景：Profiling / rocprofv3 / Chrome trace 截图保留原图不重画；位图另用图片生成能力。
 ---
 
 # SVG 手绘技术图
@@ -39,7 +39,7 @@ description: >
 
 1. **定一个结论。** 读正文或源码，用一句话写下这张图要解决的难点，选好贯穿的小例子（尺寸、数量、假设）。正文两句话能说清的，不画。
 2. **选画法。** 在[视觉与布局约定](references/style-and-layout.md)里找对应的对象画法、颜色语义和样例。
-3. **写绘图模块。** 用 [kit.cjs](scripts/kit.cjs) 的组件写 `draw(k)`，一篇笔记一个模块文件，固定随机种子。接口见[工具用法](references/tools.md)。
+3. **写绘图模块。** 用 [kit.cjs](scripts/kit.cjs) 的组件写 `draw(k)`，一篇笔记一个模块文件，固定随机种子。内核计算流图用 [kernel_flow.cjs](scripts/kernel_flow.cjs) 的现成布局。接口见[工具用法](references/tools.md)。
 4. **构建并检查。** 运行 [build_figures.py](scripts/build_figures.py)：收集标签、裁剪字体、写 SVG、检查字数、越界、压线和文字重叠，并输出预览图。
 5. **逐张看预览。** 脚本通过不等于图对。按显示宽度查看，核对下面的清单，改到没有问题为止。
 

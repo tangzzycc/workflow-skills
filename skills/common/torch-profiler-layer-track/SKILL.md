@@ -1,9 +1,9 @@
 ---
 name: torch-profiler-layer-track
 description: >
-  为已有 Torch Profiler Chrome JSON trace 添加经过核验的 L0/L1/... 层号引导轨，并将数百条 CUDA/HIP Graph 显示轨道压缩为每卡最多 10 条紧凑 GPU 活动泳道（Perfetto layer guide / compact GPU display lanes）。
-  适用场景：在 Perfetto 中快速定位具体 Transformer 层，或解决 Graph trace 泳道过多难以浏览的问题。
-  不适用场景：只改变可视化排布，不代表运行时流优化；需要做 kernel 归因与 overlap/fusion 诊断时使用 llm-torch-profiler-analysis。
+  为 Torch Profiler Chrome trace 添加经核验的 L0/L1/... 层号引导轨，并把数百条 CUDA/HIP Graph 轨道压缩为每卡最多 10 条紧凑泳道（Perfetto layer guide / compact GPU display lanes）。
+  适用场景：在 Perfetto 中定位具体 Transformer 层，或 Graph trace 泳道过多难以浏览。
+  不适用场景：kernel 归因与 overlap/fusion 诊断用 llm-torch-profiler-analysis。
 ---
 
 # Perfetto 层号泳道与 GPU 轨道压缩

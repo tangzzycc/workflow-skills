@@ -25,7 +25,7 @@
    - 禁止在 `SKILL.md` 或配套脚本中写死 `/home/<user>/...`、`/Users/...`、`~/.claude/skills/...`、`~/.codex/skills/...`。
    - 引用技能内脚本与参考文档统一使用相对路径（如 `scripts/foo.py`、`references/bar.md`）或占位符 `<skill-dir>`。
 4. **双端显式调用同步**：若某技能只允许用户显式调用（`/name` 或 `$name`），必须同时在 `SKILL.md` frontmatter 中设置 `disable-model-invocation: true`（Copilot），并在 `agents/openai.yaml` 中设置 `policy.allow_implicit_invocation: false`（Codex）。
-5. **保持仓库自包含、不重复托管上游代码仓自有技能**：例如 `vllm/.agents/skills/` 已由上游维护，不要复制到本仓库造成重名和漂移；技能正文与各层 `README.md` 中不混入外部仓库引用，默认配置不依赖外部仓库路径。
+5. **保持仓库自包含、不重复托管上游代码仓自有技能**：例如 `vllm/.agents/skills/` 已由上游维护，不要复制到本仓库造成重名和漂移；默认配置不依赖外部仓库路径。技能正文可以指引去读框架仓库自带的技能（见 `inference-perf-tuning` 的 `find_framework_skills.py`），但只写名字和用途，不复制内容，也不写本机路径。
 6. **配图规范（禁用 Mermaid）**：所有涉及技术配图的技能一律禁止生成 Mermaid，统一联动 `sketch-svg`（模型架构图联动 `model-architecture-diagram`）生成可编辑手绘 SVG；实测性能柱状对比图使用 `perf-optimize-report/scripts/plot_perf.py`。
 
 ## 变更后的必跑验证

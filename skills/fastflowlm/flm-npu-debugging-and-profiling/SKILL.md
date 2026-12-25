@@ -1,9 +1,9 @@
 ---
 name: flm-npu-debugging-and-profiling
 description: >
-  系统排查 AMD XDNA 2 NPU 与 FastFlowLM 推理中的运行期故障与性能瓶颈，涵盖 NPU 挂死/超时（Hang / ERT != 4）、输出乱码/精度异常、DPM 频率限频（如 34 vs 50/58 TOPS）掉速以及 CPU-NPU 异构切分与 UMA 内存剖析。
-  适用场景：NPU 算子或大模型端到端执行卡死、吐乱码、吞吐远低于预期、需要解析 xrt-smi 频点或规划异构切分。
-  不适用场景：纯单算子从零建模走 xdna2-kernel-design；构建与 PR 门禁走 flm-devkit-workflow；GPU PyTorch Chrome trace 分析走 llm-torch-profiler-analysis。
+  排查 AMD XDNA 2 NPU 与 FastFlowLM 的运行期故障与性能瓶颈：挂死/超时（Hang / ERT != 4）、乱码/精度异常、DPM 限频掉速、CPU-NPU 异构切分与 UMA 内存剖析。
+  适用场景：NPU 算子或大模型执行卡死、吐乱码、吞吐远低于预期，或要解析 xrt-smi 频点。
+  不适用场景：算子从零建模用 xdna2-kernel-design；构建与 PR 用 flm-devkit-workflow；GPU trace 用 llm-torch-profiler-analysis。
 ---
 
 # XDNA 2 NPU 与 FastFlowLM 运行期排障与性能剖析

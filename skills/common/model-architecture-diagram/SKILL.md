@@ -1,9 +1,9 @@
 ---
 name: model-architecture-diagram
 description: >
-  检索主流 LLM、VLM、MoE、OCR 与 Diffusion 模型的公开原版架构图（public original model architecture diagram），结合真实配置/源码核对结构后，联动 sketch-svg 绘制统一手绘风格的可编辑中文 SVG 模型架构图。
-  适用场景：学习模型结构、写技术笔记/教程或做架构对比时，需要查官方架构参考并输出可编辑 SVG 模型架构图（如 Gemma 4、Qwen3/3.5/3-VL、LFM2/LFM3、MiniCPM-V、DeepSeek V3/V4、GLM、Kimi、Llama 4）。
-  不适用场景：非模型架构的一般系统/算法/时序 SVG 绘图直接使用 sketch-svg；若用户明确声明“只要原图链接不要重画”，则在检索阶段结束即可。
+  检索 LLM、VLM、MoE、OCR 与 Diffusion 模型的公开原版架构图（public original model architecture diagram），核对配置与源码后，用 sketch-svg 画成可编辑的手绘风格中文 SVG。
+  适用场景：写笔记或做架构对比，需要官方参考和可编辑架构图（如 Gemma 4、Qwen3/3.5、LFM、MiniCPM-V、DeepSeek V3/V4、Kimi、Llama 4）。
+  不适用场景：非模型架构的系统与时序图直接用 sketch-svg；只要原图链接时检索完即结束。
 ---
 
 # 模型架构图检索与 SVG 绘制

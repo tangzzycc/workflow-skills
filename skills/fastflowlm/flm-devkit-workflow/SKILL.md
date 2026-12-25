@@ -1,9 +1,9 @@
 ---
 name: flm-devkit-workflow
 description: >
-  指导开源 FastFlowLM（含 flm-dev-kit：FLM_DLL、FLM_Xclbin、FLM_Q4NX_Converter 与 src/）的通用开发、增量构建、静默契约预检与上游 PR 交付工作流，涵盖 RTP 地址锁校验、-Wl,-Bsymbolic-functions、causal_lm ABI、XRT/HRX 差异与 CI Swap Commit 流程。
-  适用场景：在 FastFlowLM 中新增模型/特性、重编引擎或 .xclbin、排查静默链接/ABI 风险或准备上游 PR。
-  不适用场景：纯单算子 Roofline/L1 数学建模走 xdna2-kernel-design；运行期挂死/掉速/乱码排障走 flm-npu-debugging-and-profiling。
+  开源 FastFlowLM（flm-dev-kit：FLM_DLL、FLM_Xclbin、FLM_Q4NX_Converter 与 src/）的开发、增量构建、静默契约预检与上游 PR 交付，涵盖 RTP 地址锁、-Wl,-Bsymbolic-functions、causal_lm ABI、XRT/HRX 差异与 CI Swap Commit。
+  适用场景：新增模型/特性、重编引擎或 .xclbin、排查静默链接/ABI 风险、准备上游 PR。
+  不适用场景：单算子建模用 xdna2-kernel-design；运行期故障用 flm-npu-debugging-and-profiling。
 ---
 
 # FastFlowLM (`flm-dev-kit`) 开发、预检与上游交付工作流
